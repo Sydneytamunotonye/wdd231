@@ -1,0 +1,10 @@
+@media screen and (min-width: 800px) {
+  header h1 {
+    font-size: 1.6rem;
+  }
+
+  .sketches {
+    grid-template-columns: 0.85fr 1.5fr;
+    align-items: start;
+  }
+}

@@ -1,20 +1,19 @@
-const timestamp = document.querySelector("#timestamp");
-timestamp.value = new Date().toISOString();
+document.querySelector("#timestamp").value = new Date().toISOString();
 
-const levelLinks = document.querySelectorAll(".level-link");
-const modals = document.querySelectorAll(".level-modal");
+const links = document.querySelectorAll(".level-link");
 
-levelLinks.forEach((link) => {
+links.forEach((link) => {
   link.addEventListener("click", (event) => {
     event.preventDefault();
-    document.getElementById(link.dataset.modal).showModal();
+    const modal = document.getElementById(link.dataset.modal);
+    modal.showModal();
   });
 });
 
-modals.forEach((modal) => {
-  modal.querySelector(".close-btn").addEventListener("click", () => modal.close());
+const closeButtons = document.querySelectorAll(".close-btn");
 
-  modal.addEventListener("click", (event) => {
-    if (event.target === modal) modal.close();
+closeButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    button.closest("dialog").close();
   });
 });

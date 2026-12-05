@@ -4,21 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Join | Port Harcourt Chamber of Commerce</title>
-  <meta name="description" content="Become a member of the Port Harcourt Chamber of Commerce. Compare membership levels and apply online to grow your business in Rivers State, Nigeria.">
+  <meta name="description" content="Membership application form and membership levels for the Port Harcourt Chamber of Commerce.">
   <meta name="author" content="Sydney Tamunotonye">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Join | Port Harcourt Chamber of Commerce">
-  <meta property="og:description" content="Apply for membership in the Port Harcourt Chamber of Commerce and connect with local businesses across Rivers State.">
-  <meta property="og:image" content="https://sydneytamunotonye.github.io/wdd231/chamber/images/og-home.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Port Harcourt Chamber of Commerce logo">
+  <meta property="og:description" content="Apply to become a member of the Port Harcourt Chamber of Commerce.">
+  <meta property="og:image" content="https://sydneytamunotonye.github.io/wdd231/chamber/images/og-home.jpg">
   <meta property="og:url" content="https://sydneytamunotonye.github.io/wdd231/chamber/join.html">
 
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-  <meta name="theme-color" content="#0b5d3b">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,7 +46,7 @@
 
       <div class="header-tools">
         <button class="theme-btn" id="themeBtn" type="button" aria-label="Dark mode">
-          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
             <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
             <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>
           </svg>
@@ -62,11 +58,7 @@
 
   <main>
     <h1>Join the Chamber</h1>
-    <p class="intro">
-      Become a member of the Port Harcourt Chamber of Commerce and connect your
-      business with leaders, partners, and customers across Rivers State.
-      Fill out the application below. Fields marked with <span class="req">*</span> are required.
-    </p>
+    <p class="intro">Fill out the form below to apply. Fields with a <span class="req">*</span> are required.</p>
 
     <div class="join-layout">
       <form class="join-form" action="thankyou.html" method="get">
@@ -74,51 +66,45 @@
           <legend>About You</legend>
 
           <label>First Name <span class="req">*</span>
-            <input type="text" name="first" title="Enter your first name" autocomplete="given-name" required>
+            <input type="text" name="first" required>
           </label>
 
           <label>Last Name <span class="req">*</span>
-            <input type="text" name="last" title="Enter your last name" autocomplete="family-name" required>
+            <input type="text" name="last" required>
           </label>
 
           <label>Organizational Title
-            <input type="text" name="orgtitle" autocomplete="organization-title"
-                   pattern="[A-Za-z\- ]{7,}"
-                   title="Your title within your organization: at least 7 characters, using only letters, hyphens, and spaces">
+            <input type="text" name="orgtitle" pattern="[A-Za-z\- ]{7,}" title="At least 7 letters, hyphens, or spaces">
           </label>
 
           <label>Email Address <span class="req">*</span>
-            <input type="email" name="email" title="Enter a valid email address, for example name@example.com"
-                   autocomplete="email" placeholder="name@example.com" required>
+            <input type="email" name="email" required>
           </label>
 
           <label>Mobile Phone Number <span class="req">*</span>
-            <input type="tel" name="phone" title="Enter your mobile phone number, for example +234 803 555 0100"
-                   autocomplete="tel" required>
+            <input type="tel" name="phone" required>
           </label>
         </fieldset>
 
         <fieldset>
           <legend>About Your Business</legend>
 
-          <label>Business / Organization Name <span class="req">*</span>
-            <input type="text" name="business" title="Enter the name of your business or organization"
-                   autocomplete="organization" required>
+          <label>Business Name <span class="req">*</span>
+            <input type="text" name="business" required>
           </label>
 
           <label>Membership Level <span class="req">*</span>
-            <select name="membership" title="Choose a membership level" required>
-              <option value="" disabled selected>Choose a membership level&hellip;</option>
-              <option value="np">NP Membership (non profit, no fee)</option>
+            <select name="membership" required>
+              <option value="">Choose a level</option>
+              <option value="np">NP Membership</option>
               <option value="bronze">Bronze Membership</option>
               <option value="silver">Silver Membership</option>
               <option value="gold">Gold Membership</option>
             </select>
           </label>
 
-          <label>Business / Organization Description
-            <textarea name="description" rows="4"
-                      title="Briefly describe what your business or organization does"></textarea>
+          <label>Business Description
+            <textarea name="description" rows="4"></textarea>
           </label>
         </fieldset>
 
@@ -127,82 +113,77 @@
         <input type="submit" class="submit-btn" value="Submit Application">
       </form>
 
-      <section class="levels" aria-labelledby="levels-heading">
-        <h2 id="levels-heading">Membership Levels</h2>
+      <section class="levels">
+        <h2>Membership Levels</h2>
 
         <article class="level-card np">
           <h3>NP Membership</h3>
           <p>For non profit organizations. No fee.</p>
-          <a href="#np-modal" class="level-link" data-modal="np-modal">Learn more about NP Membership</a>
+          <a href="#np-modal" class="level-link" data-modal="np-modal">Learn More</a>
         </article>
 
         <article class="level-card bronze">
           <h3>Bronze Membership</h3>
-          <p>&#8358;50,000 per year</p>
-          <a href="#bronze-modal" class="level-link" data-modal="bronze-modal">Learn more about Bronze Membership</a>
+          <p>₦50,000 per year</p>
+          <a href="#bronze-modal" class="level-link" data-modal="bronze-modal">Learn More</a>
         </article>
 
         <article class="level-card silver">
           <h3>Silver Membership</h3>
-          <p>&#8358;150,000 per year</p>
-          <a href="#silver-modal" class="level-link" data-modal="silver-modal">Learn more about Silver Membership</a>
+          <p>₦150,000 per year</p>
+          <a href="#silver-modal" class="level-link" data-modal="silver-modal">Learn More</a>
         </article>
 
         <article class="level-card gold">
           <h3>Gold Membership</h3>
-          <p>&#8358;300,000 per year</p>
-          <a href="#gold-modal" class="level-link" data-modal="gold-modal">Learn more about Gold Membership</a>
+          <p>₦300,000 per year</p>
+          <a href="#gold-modal" class="level-link" data-modal="gold-modal">Learn More</a>
         </article>
       </section>
     </div>
 
-    <dialog id="np-modal" class="level-modal np" aria-labelledby="np-title">
-      <h2 id="np-title">NP Membership</h2>
-      <p class="fee">No fee &ndash; for registered non profit organizations</p>
+    <dialog id="np-modal" class="level-modal np">
+      <h2>NP Membership</h2>
+      <p class="fee">Free for non profit organizations</p>
       <ul>
-        <li>Listing in the online member directory</li>
-        <li>Monthly chamber newsletter</li>
-        <li>Invitations to community networking mixers</li>
-        <li>Free volunteer and community event postings</li>
+        <li>Listing in the member directory</li>
+        <li>Monthly newsletter</li>
+        <li>Invites to networking events</li>
       </ul>
       <button type="button" class="close-btn">Close</button>
     </dialog>
 
-    <dialog id="bronze-modal" class="level-modal bronze" aria-labelledby="bronze-title">
-      <h2 id="bronze-title">Bronze Membership</h2>
-      <p class="fee">&#8358;50,000 per year</p>
+    <dialog id="bronze-modal" class="level-modal bronze">
+      <h2>Bronze Membership</h2>
+      <p class="fee">₦50,000 per year</p>
       <ul>
         <li>Everything in NP Membership</li>
-        <li>Two seats at our quarterly small business training</li>
-        <li>10% discount on chamber event tickets</li>
-        <li>Logo on the member directory listing</li>
+        <li>Two seats at our training classes</li>
+        <li>10% off event tickets</li>
       </ul>
       <button type="button" class="close-btn">Close</button>
     </dialog>
 
-    <dialog id="silver-modal" class="level-modal silver" aria-labelledby="silver-title">
-      <h2 id="silver-title">Silver Membership</h2>
-      <p class="fee">&#8358;150,000 per year</p>
+    <dialog id="silver-modal" class="level-modal silver">
+      <h2>Silver Membership</h2>
+      <p class="fee">₦150,000 per year</p>
       <ul>
         <li>Everything in Bronze Membership</li>
-        <li>Eligible for home page spotlight positions</li>
-        <li>Unlimited seats at chamber training workshops</li>
-        <li>25% discount on chamber event tickets</li>
-        <li>One featured post per quarter in the newsletter</li>
+        <li>Can be shown in the home page spotlights</li>
+        <li>Free training classes</li>
+        <li>25% off event tickets</li>
       </ul>
       <button type="button" class="close-btn">Close</button>
     </dialog>
 
-    <dialog id="gold-modal" class="level-modal gold" aria-labelledby="gold-title">
-      <h2 id="gold-title">Gold Membership</h2>
-      <p class="fee">&#8358;300,000 per year</p>
+    <dialog id="gold-modal" class="level-modal gold">
+      <h2>Gold Membership</h2>
+      <p class="fee">₦300,000 per year</p>
       <ul>
         <li>Everything in Silver Membership</li>
-        <li>Priority home page spotlight placement</li>
-        <li>Exhibitor booth at the annual Port Harcourt Business Expo</li>
-        <li>VIP access to special events and the annual gala</li>
-        <li>50% discount on chamber event tickets</li>
-        <li>Banner advertising on the chamber website</li>
+        <li>First choice for home page spotlights</li>
+        <li>A booth at the yearly business expo</li>
+        <li>50% off event tickets</li>
       </ul>
       <button type="button" class="close-btn">Close</button>
     </dialog>
@@ -223,7 +204,7 @@
           <img src="images/youtube.svg" alt="YouTube" width="40" height="40" loading="lazy">
         </a>
         <a href="https://x.com/" target="_blank" rel="noopener">
-          <img src="images/x-twitter.svg" alt="X (formerly Twitter)" width="40" height="40" loading="lazy">
+          <img src="images/x-twitter.svg" alt="X" width="40" height="40" loading="lazy">
         </a>
         <a href="https://www.linkedin.com/" target="_blank" rel="noopener">
           <img src="images/linkedin.svg" alt="LinkedIn" width="40" height="40" loading="lazy">

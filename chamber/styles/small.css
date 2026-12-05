@@ -552,6 +552,12 @@ main {
   border-radius: 0.5rem;
 }
 
+.photo-credits {
+  margin: 1.5rem 0 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
 .place figcaption {
   margin-top: 0.25rem;
   font-size: 0.7rem;

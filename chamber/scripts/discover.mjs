@@ -32,7 +32,7 @@ places.forEach((place, index) => {
     <h2>${place.name}</h2>
     <figure>
       <img src="images/${place.image}" alt="${place.alt}" width="300" height="200" loading="lazy">
-      <figcaption>Photo: ${place.credit}, Wikimedia Commons</figcaption>
+      <figcaption>${place.name}</figcaption>
     </figure>
     <address>${place.address}</address>
     <p>${place.description}</p>

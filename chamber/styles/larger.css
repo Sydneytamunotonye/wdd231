@@ -23,10 +23,6 @@
     align-items: center;
   }
 
-  .hero-text {
-    margin-inline: 1.5rem;
-  }
-
   .hero h1 {
     font-size: 2rem;
   }
@@ -76,7 +72,7 @@
   }
 
   .site-nav a.active {
-    border-bottom: 3px solid var(--secondary);
+    border-bottom: 3px solid var(--gold);
   }
 
   .members.gallery {

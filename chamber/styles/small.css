@@ -1,37 +1,33 @@
 :root {
-  --primary: #0b5d3b;
-  --primary-dark: #073f28;
-  --secondary: #f7c855;
-  --bg: #f6f5f0;
-  --surface: #ffffff;
-  --surface-alt: #e6f1eb;
-  --text: #1d2a24;
-  --muted: #4a5852;
-  --link: #0b5d3b;
-  --line: #d4dbd6;
-  --header-bg: #0b5d3b;
-  --header-text: #ffffff;
-  --footer-bg: #073f28;
-  --footer-text: #e9f2ec;
-  --error: #b3261e;
+  --green: #0b5d3b;
+  --dark-green: #073f28;
+  --gold: #f7c855;
+  --background: #f6f5f0;
+  --card-color: #ffffff;
+  --light-green: #e6f1eb;
+  --text-color: #1d2a24;
+  --gray: #4a5852;
+  --link-color: #0b5d3b;
+  --border-color: #d4dbd6;
+  --header-color: #0b5d3b;
+  --footer-color: #073f28;
+  --red: #b3261e;
 
   --heading-font: "Poppins", "Segoe UI", Arial, sans-serif;
   --body-font: "Open Sans", "Segoe UI", Arial, sans-serif;
-  --radius: 6px;
-  --max-width: 75rem;
 }
 
 body.dark {
-  --bg: #101814;
-  --surface: #18231e;
-  --surface-alt: #213229;
-  --text: #e8eee9;
-  --muted: #b3c1b9;
-  --link: #8adbb1;
-  --line: #34493f;
-  --header-bg: #07301f;
-  --footer-bg: #07301f;
-  --error: #ff9b91;
+  --background: #101814;
+  --card-color: #18231e;
+  --light-green: #213229;
+  --text-color: #e8eee9;
+  --gray: #b3c1b9;
+  --link-color: #8adbb1;
+  --border-color: #34493f;
+  --header-color: #07301f;
+  --footer-color: #07301f;
+  --red: #ff9b91;
 }
 
 * {
@@ -40,8 +36,8 @@ body.dark {
 
 body {
   margin: 0;
-  background-color: var(--bg);
-  color: var(--text);
+  background-color: var(--background);
+  color: var(--text-color);
   font-family: var(--body-font);
   font-size: 1rem;
   line-height: 1.6;
@@ -66,13 +62,13 @@ h1 {
 }
 
 a {
-  color: var(--link);
+  color: var(--link-color);
 }
 
 
 .site-header {
-  background-color: var(--header-bg);
-  color: var(--header-text);
+  background-color: var(--header-color);
+  color: #ffffff;
 }
 
 .header-wrap {
@@ -81,7 +77,7 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  max-width: var(--max-width);
+  max-width: 75rem;
   margin: 0 auto;
   padding: 0.75rem 1rem;
 }
@@ -91,14 +87,13 @@ a {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  color: var(--header-text);
+  color: #ffffff;
   text-decoration: none;
 }
 
 .brand img {
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 8px;
+  width: 44px;
+  height: 44px;
 }
 
 .brand-name {
@@ -123,8 +118,9 @@ a {
   width: 44px;
   height: 44px;
   padding: 0;
+  font-size: 1.3rem;
   background: none;
-  color: var(--header-text);
+  color: #ffffff;
   border: none;
   cursor: pointer;
 }
@@ -158,7 +154,7 @@ a {
 .site-nav a {
   display: block;
   padding: 0.75rem 0.5rem;
-  color: var(--header-text);
+  color: #ffffff;
   font-weight: 600;
   text-decoration: none;
   border-top: 1px solid rgba(255, 255, 255, 0.2);
@@ -169,18 +165,18 @@ a {
 }
 
 .site-nav a.active {
-  color: var(--secondary);
+  color: var(--gold);
 }
 
 
 main {
-  max-width: var(--max-width);
+  max-width: 75rem;
   margin: 0 auto;
   padding: 1.5rem 1rem 2.5rem;
 }
 
 .intro {
-  color: var(--muted);
+  color: var(--gray);
   margin: 0 0 1.25rem;
 }
 
@@ -196,26 +192,32 @@ main {
   padding: 0.55rem 1.25rem;
   font-family: var(--body-font);
   font-weight: 700;
-  color: var(--link);
-  background-color: var(--surface);
-  border: 2px solid var(--link);
+  color: var(--link-color);
+  background-color: var(--card-color);
+  border: 2px solid var(--link-color);
   border-radius: 0.5rem;
   cursor: pointer;
 }
 
 .view-btn:hover {
-  background-color: var(--surface-alt);
+  background-color: var(--light-green);
 }
 
-.view-btn[aria-pressed="true"] {
-  background-color: var(--primary);
-  border-color: var(--primary);
+.view-btn.active {
+  background-color: var(--green);
+  border-color: var(--green);
   color: #ffffff;
+}
+
+.photo-credits {
+  margin: 1.5rem 0 0;
+  font-size: 0.75rem;
+  color: var(--gray);
 }
 
 .status {
   text-align: center;
-  color: var(--muted);
+  color: var(--gray);
 }
 
 .members {
@@ -224,15 +226,15 @@ main {
 }
 
 .card {
-  background-color: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  background-color: var(--card-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
   overflow: hidden;
 }
 
 .member {
-  background-color: var(--surface);
-  border: 1px solid var(--line);
+  background-color: var(--card-color);
+  border: 1px solid var(--border-color);
   border-radius: 4px;
 }
 
@@ -255,7 +257,7 @@ main {
   margin: 0;
   font-size: 0.875rem;
   font-style: italic;
-  color: var(--muted);
+  color: var(--gray);
 }
 
 .member-body {
@@ -289,8 +291,8 @@ main {
 
 .members.listing {
   gap: 0;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
   overflow: hidden;
 }
 
@@ -301,7 +303,7 @@ main {
 }
 
 .listing .member:nth-child(even) {
-  background-color: var(--surface-alt);
+  background-color: var(--light-green);
 }
 
 .listing .member-head,
@@ -336,16 +338,15 @@ main {
   width: 100%;
   max-height: 34rem;
   object-fit: cover;
-  border-radius: var(--radius);
+  border-radius: 6px;
 }
 
 .hero-text {
-  position: relative;
-  margin: -3rem 0.75rem 0;
-  padding: 1.1rem 1.25rem 1.25rem;
-  background-color: var(--primary-dark);
-  color: var(--footer-text);
-  border-radius: var(--radius);
+  margin-top: 0.5rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--dark-green);
+  color: #e9f2ec;
+  border-radius: 6px;
 }
 
 .hero h1 {
@@ -360,7 +361,7 @@ main {
 .cta-btn {
   display: inline-block;
   padding: 0.7rem 1.5rem;
-  background-color: var(--secondary);
+  background-color: var(--gold);
   color: #1d2a24;
   font-weight: 700;
   text-decoration: none;
@@ -397,7 +398,7 @@ main {
 .event,
 .forecast-list li {
   padding: 0.65rem 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .event:last-child,
@@ -412,22 +413,9 @@ main {
 }
 
 .event time {
-  width: 3.4rem;
-  padding: 0.35rem 0;
-  background-color: var(--primary);
-  color: #ffffff;
-  font-family: var(--heading-font);
-  font-size: 1.25rem;
+  width: 4rem;
   font-weight: 700;
-  line-height: 1.1;
-  text-align: center;
-  border-radius: 0.5rem;
-}
-
-.event time span {
-  display: block;
-  font-size: 0.75rem;
-  text-transform: uppercase;
+  color: var(--link-color);
 }
 
 .event h3 {
@@ -438,7 +426,7 @@ main {
 .event p {
   margin: 0;
   font-size: 0.875rem;
-  color: var(--muted);
+  color: var(--gray);
 }
 
 .weather-now {
@@ -451,7 +439,7 @@ main {
 .weather-now img {
   width: 5rem;
   height: 5rem;
-  background-color: var(--surface-alt);
+  background-color: var(--light-green);
   border-radius: 50%;
 }
 
@@ -498,16 +486,16 @@ main {
 }
 
 .req {
-  color: var(--error);
+  color: var(--red);
   font-weight: 700;
 }
 
 .join-form fieldset {
   margin: 0 0 1.25rem;
   padding: 0.75rem 1rem 0.25rem;
-  background-color: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  background-color: var(--card-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
 }
 
 .join-form legend {
@@ -515,7 +503,7 @@ main {
   font-family: var(--heading-font);
   font-size: 1.15rem;
   font-weight: 700;
-  color: var(--link);
+  color: var(--link-color);
 }
 
 .join-form label {
@@ -534,9 +522,9 @@ main {
   font-family: var(--body-font);
   font-size: 1rem;
   font-weight: 400;
-  color: var(--text);
-  background-color: var(--bg);
-  border: 1px solid var(--muted);
+  color: var(--text-color);
+  background-color: var(--background);
+  border: 1px solid var(--gray);
   border-radius: 0.5rem;
 }
 
@@ -547,11 +535,11 @@ main {
 .join-form input:focus,
 .join-form select:focus,
 .join-form textarea:focus {
-  border-color: var(--link);
+  border-color: var(--link-color);
 }
 
 .join-form input:user-invalid {
-  border-color: var(--error);
+  border-color: var(--red);
 }
 
 .join-form .submit-btn {
@@ -562,14 +550,14 @@ main {
   font-size: 1.05rem;
   font-weight: 700;
   color: #ffffff;
-  background-color: var(--primary);
+  background-color: var(--green);
   border: none;
   border-radius: 0.5rem;
   cursor: pointer;
 }
 
 .join-form .submit-btn:hover {
-  background-color: var(--primary-dark);
+  background-color: var(--dark-green);
 }
 
 
@@ -586,10 +574,10 @@ main {
 
 .level-card {
   padding: 1rem 1.25rem;
-  background-color: var(--surface);
-  border: 1px solid var(--line);
-  border-top: 6px solid var(--primary);
-  border-radius: var(--radius);
+  background-color: var(--card-color);
+  border: 1px solid var(--border-color);
+  border-top: 6px solid var(--green);
+  border-radius: 6px;
   animation: slide-in 0.7s ease-out both;
 }
 
@@ -648,7 +636,7 @@ main {
 
 .level-card p {
   margin: 0 0 0.5rem;
-  color: var(--muted);
+  color: var(--gray);
 }
 
 .level-link {
@@ -656,7 +644,7 @@ main {
   font-family: var(--body-font);
   font-size: 1rem;
   font-weight: 700;
-  color: var(--link);
+  color: var(--link-color);
   text-decoration: underline;
   background: none;
   border: none;
@@ -668,11 +656,11 @@ main {
   width: 90%;
   max-width: 32rem;
   padding: 1.5rem;
-  color: var(--text);
-  background-color: var(--surface);
+  color: var(--text-color);
+  background-color: var(--card-color);
   border: 0;
-  border-top: 8px solid var(--primary);
-  border-radius: var(--radius);
+  border-top: 8px solid var(--green);
+  border-radius: 6px;
 }
 
 .level-modal::backdrop {
@@ -682,7 +670,7 @@ main {
 .level-modal .fee {
   margin: 0 0 0.75rem;
   font-weight: 700;
-  color: var(--link);
+  color: var(--link-color);
 }
 
 .level-modal ul {
@@ -698,14 +686,14 @@ main {
   padding: 0.55rem 1.5rem;
   font-weight: 700;
   color: #ffffff;
-  background-color: var(--primary);
+  background-color: var(--green);
   border: none;
   border-radius: 0.5rem;
   cursor: pointer;
 }
 
 .close-btn:hover {
-  background-color: var(--primary-dark);
+  background-color: var(--dark-green);
 }
 
 
@@ -724,7 +712,7 @@ main {
 .summary-list dd {
   margin: 0;
   padding: 0.55rem 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .summary-list dt {
@@ -742,19 +730,19 @@ main {
 
 
 .site-footer {
-  background-color: var(--footer-bg);
-  color: var(--footer-text);
+  background-color: var(--footer-color);
+  color: #e9f2ec;
 }
 
 .site-footer a {
-  color: var(--footer-text);
+  color: #e9f2ec;
 }
 
 .footer-wrap {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
-  max-width: var(--max-width);
+  max-width: 75rem;
   margin: 0 auto;
   padding: 1.75rem 1rem;
 }
@@ -764,7 +752,7 @@ main {
 }
 
 .contact strong {
-  color: var(--secondary);
+  color: var(--gold);
 }
 
 .social {

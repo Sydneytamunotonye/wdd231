@@ -10,7 +10,7 @@
   margin: 0;
   padding: 0.7rem 1rem;
   font-weight: 700;
-  background-color: var(--surface-alt);
+  background-color: var(--light-green);
 }
 
 .place-grid {
@@ -39,9 +39,9 @@
     "button";
   align-content: start;
   padding: 0.85rem;
-  background-color: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  background-color: var(--card-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
 }
 
 .place h2 {
@@ -64,7 +64,7 @@
 .place figcaption {
   margin-top: 0.25rem;
   font-size: 0.7rem;
-  color: var(--muted);
+  color: var(--gray);
 }
 
 .place address {
@@ -73,7 +73,7 @@
   font-size: 0.8rem;
   font-style: normal;
   font-weight: 700;
-  color: var(--muted);
+  color: var(--gray);
 }
 
 .place p {
@@ -89,20 +89,14 @@
   padding: 0.45rem 1.1rem;
   font-weight: 700;
   color: #ffffff;
-  background-color: var(--primary);
+  background-color: var(--green);
   border: none;
   border-radius: 0.5rem;
   cursor: pointer;
 }
 
 .learn-more:hover {
-  background-color: var(--primary-dark);
-}
-
-.photo-credits {
-  margin: 1.5rem 0 0;
-  font-size: 0.75rem;
-  color: var(--muted);
+  background-color: var(--dark-green);
 }
 
 @media screen and (min-width: 641px) {

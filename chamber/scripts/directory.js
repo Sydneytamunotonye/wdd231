@@ -20,15 +20,15 @@ async function displayMembers() {
 gridBtn.addEventListener("click", () => {
   cards.classList.add("gallery");
   cards.classList.remove("listing");
-  gridBtn.setAttribute("aria-pressed", "true");
-  listBtn.setAttribute("aria-pressed", "false");
+  gridBtn.classList.add("active");
+  listBtn.classList.remove("active");
 });
 
 listBtn.addEventListener("click", () => {
   cards.classList.add("listing");
   cards.classList.remove("gallery");
-  listBtn.setAttribute("aria-pressed", "true");
-  gridBtn.setAttribute("aria-pressed", "false");
+  listBtn.classList.add("active");
+  gridBtn.classList.remove("active");
 });
 
 displayMembers();

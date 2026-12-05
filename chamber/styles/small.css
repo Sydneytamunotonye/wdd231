@@ -101,7 +101,7 @@ a:hover {
   outline-offset: 2px;
 }
 
-/* ---------- Header and navigation ---------- */
+/* Header and navigation */
 
 .site-header {
   background-color: var(--header-bg);
@@ -120,7 +120,6 @@ a:hover {
 }
 
 .brand {
-  /* basis 0 keeps the header buttons on the same line as the name */
   flex: 1 1 0;
   min-width: 0;
   display: flex;
@@ -215,14 +214,14 @@ a:hover {
   background-color: rgba(255, 255, 255, 0.1);
 }
 
-/* Wayfinding: the current page */
+/* current page */
 .site-nav a.active {
   color: var(--secondary);
   box-shadow: inset 4px 0 0 var(--secondary);
   padding-left: 0.9rem;
 }
 
-/* ---------- Main ---------- */
+/* Main */
 
 main {
   max-width: var(--max-width);
@@ -353,7 +352,7 @@ main {
   color: #1f2a33;
 }
 
-/* ---------- Member list view ---------- */
+/* Member list view */
 
 .members.listing {
   gap: 0;
@@ -398,7 +397,7 @@ main {
   margin: 0 0 0.15rem;
 }
 
-/* ---------- Home: hero and call to action ---------- */
+/* Home: hero and call to action */
 
 .hero {
   position: relative;
@@ -452,7 +451,7 @@ main {
   outline-color: #ffffff;
 }
 
-/* ---------- Home: events and weather cards ---------- */
+/* Home: events and weather cards */
 
 .home-grid {
   display: grid;
@@ -575,14 +574,107 @@ main {
   color: var(--muted);
 }
 
-/* ---------- Home: member spotlights ---------- */
+/* Home: member spotlights */
 
-.spotlight-section > h2 {
+.spotlight-section>h2 {
   font-size: 1.5rem;
   margin-bottom: 1rem;
 }
 
-/* ---------- Join: application form ---------- */
+/* Discover: places of interest */
+
+.visit-message {
+  margin-bottom: 1.25rem;
+}
+
+.visit-message .intro {
+  margin-bottom: 0.75rem;
+}
+
+.visit-note {
+  margin: 0;
+  padding: 0.7rem 1rem;
+  font-weight: 700;
+  color: var(--text);
+  background-color: var(--surface-alt);
+  border-left: 6px solid var(--primary);
+  border-radius: 0.5rem;
+}
+
+/* Small screens: two cards side by side, rows staggered left and right */
+.place-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "place1 place2"
+    "place3 place3"
+    "place4 place4"
+    "place7 place5"
+    "place6 place8";
+  gap: 1rem;
+}
+
+.place {
+  grid-area: var(--area);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  padding: 0.85rem;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.place h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.05rem;
+  text-align: left;
+}
+
+.place figure {
+  margin: 0 0 0.6rem;
+}
+
+.place figure img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 0.5rem;
+}
+
+.place address {
+  margin-bottom: 0.4rem;
+  font-size: 0.8rem;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.place p {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+}
+
+.learn-more {
+  justify-self: start;
+  padding: 0.45rem 1.1rem;
+  font-family: var(--body-font);
+  font-weight: 700;
+  color: #ffffff;
+  background-color: var(--primary);
+  border: 2px solid var(--primary);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.learn-more:hover,
+.learn-more:focus-visible {
+  background-color: var(--primary-dark);
+}
+
+/* Join: application form */
 
 .join-layout {
   display: grid;
@@ -663,7 +755,7 @@ main {
   background-color: var(--primary-dark);
 }
 
-/* ---------- Join: membership level cards ---------- */
+/* Join: membership level cards */
 
 .levels {
   display: grid;
@@ -702,17 +794,22 @@ main {
   animation: level-in 0.7s ease-out both;
 }
 
-/* The cards arrive one after another when the page loads */
-.level-card:nth-of-type(2) {
+/* The cards arrive one after another when the page loads
+   (the h2 is the first child of .levels, so the cards are children 2 to 5) */
+.level-card:nth-child(2) {
   animation-delay: 0.2s;
 }
 
-.level-card:nth-of-type(3) {
+.level-card:nth-child(3) {
   animation-delay: 0.4s;
 }
 
-.level-card:nth-of-type(4) {
+.level-card:nth-child(4) {
   animation-delay: 0.6s;
+}
+
+.level-card:nth-child(5) {
+  animation-delay: 0.8s;
 }
 
 @keyframes level-in {
@@ -743,7 +840,7 @@ main {
   font-weight: 700;
 }
 
-/* ---------- Join: membership benefit modals ---------- */
+/* Join: membership benefit modals */
 
 .level-modal {
   width: min(32rem, calc(100% - 2rem));
@@ -790,7 +887,7 @@ main {
   background-color: var(--primary-dark);
 }
 
-/* ---------- Thank you: application summary ---------- */
+/* Thank you: application summary */
 
 .summary {
   max-width: 40rem;
@@ -826,7 +923,7 @@ main {
   margin: 0;
 }
 
-/* ---------- Footer ---------- */
+/* Footer */
 
 .site-footer {
   background-color: var(--footer-bg);
@@ -874,6 +971,7 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .social a,
   .cta-btn {
     transition: none;

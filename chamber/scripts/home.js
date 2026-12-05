@@ -17,9 +17,10 @@ async function showSpotlights() {
   try {
     const members = await getMembers();
     const featured = shuffle(members.filter((member) => member.membershipLevel >= 2)).slice(0, spotlightCount);
-    spotlightBox.replaceChildren(
-      ...featured.map((member) => buildMemberCard(member, { headingLevel: "h3", includeEmail: false }))
-    );
+    spotlightBox.innerHTML = "";
+    featured.forEach((member) => {
+      spotlightBox.appendChild(buildMemberCard(member, true));
+    });
   } catch (error) {
     spotlightBox.innerHTML = `<p class="status">Sorry, member spotlights could not be loaded right now.</p>`;
     console.error("Could not load spotlights:", error);

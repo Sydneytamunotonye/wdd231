@@ -1,87 +1,50 @@
-const membersURL = "data/members.json";
-
-export const levelNames = {
-  1: "Member",
-  2: "Silver Member",
-  3: "Gold Member",
-};
+const url = "data/members.json";
 
 export async function getMembers() {
-  const response = await fetch(membersURL);
-  if (!response.ok) {
-    throw new Error(`HTTP ${response.status}`);
+  const response = await fetch(url);
+  const data = await response.json();
+  return data;
+}
+
+function getLevel(level) {
+  if (level === 3) {
+    return "Gold Member";
+  } else if (level === 2) {
+    return "Silver Member";
+  } else {
+    return "Member";
   }
-  return response.json();
 }
 
-function infoLine(label, content, className) {
-  const p = document.createElement("p");
-  p.className = className;
+// home page cards use h3 and leave out the email
+export function buildMemberCard(member, isHome = false) {
+  const card = document.createElement("article");
+  card.classList.add("member");
 
-  const span = document.createElement("span");
-  span.className = "label";
-  span.textContent = `${label}: `;
+  const heading = isHome ? "h3" : "h2";
+  const phoneLink = member.phone.replaceAll(" ", "");
+  const site = member.website.replace("https://www.", "");
 
-  p.append(span, content);
-  return p;
-}
-
-function makeLink(href, text) {
-  const a = document.createElement("a");
-  a.href = href;
-  a.textContent = text;
-  return a;
-}
-
-export function buildMemberCard(member, { headingLevel = "h2", includeEmail = true } = {}) {
-  const article = document.createElement("article");
-  article.className = "member";
-
-  // Name and tag line
-  const head = document.createElement("div");
-  head.className = "member-head";
-
-  const name = document.createElement(headingLevel);
-  name.textContent = member.name;
-
-  const tagline = document.createElement("p");
-  tagline.className = "tagline";
-  tagline.textContent = member.tagline;
-
-  head.append(name, tagline);
-
-  // Logo and contact details
-  const body = document.createElement("div");
-  body.className = "member-body";
-
-  const logo = document.createElement("img");
-  logo.src = `images/${member.image}`;
-  logo.alt = `${member.name} logo`;
-  logo.width = 200;
-  logo.height = 200;
-  logo.loading = "lazy";
-
-  const info = document.createElement("div");
-  info.className = "member-info";
-
-  const phoneHref = `tel:${member.phone.replace(/\s/g, "")}`;
-  const websiteText = member.website.replace(/^https?:\/\/(www\.)?/, "");
-
-  const level = document.createElement("p");
-  level.className = `level level-${member.membershipLevel}`;
-  level.textContent = levelNames[member.membershipLevel] ?? "Member";
-
-  info.append(infoLine("Address", member.address, "address"));
-  if (includeEmail) {
-    info.append(infoLine("Email", makeLink(`mailto:${member.email}`, member.email), "email"));
+  let email = "";
+  if (!isHome) {
+    email = `<p class="email"><span class="label">Email: </span><a href="mailto:${member.email}">${member.email}</a></p>`;
   }
-  info.append(
-    infoLine("Phone", makeLink(phoneHref, member.phone), "phone"),
-    infoLine("URL", makeLink(member.website, websiteText), "website"),
-    level
-  );
 
-  body.append(logo, info);
-  article.append(head, body);
-  return article;
+  card.innerHTML = `
+    <div class="member-head">
+      <${heading}>${member.name}</${heading}>
+      <p class="tagline">${member.tagline}</p>
+    </div>
+    <div class="member-body">
+      <img src="images/${member.image}" alt="${member.name} logo" width="200" height="200" loading="lazy">
+      <div class="member-info">
+        <p class="address"><span class="label">Address: </span>${member.address}</p>
+        ${email}
+        <p class="phone"><span class="label">Phone: </span><a href="tel:${phoneLink}">${member.phone}</a></p>
+        <p class="website"><span class="label">URL: </span><a href="${member.website}">${site}</a></p>
+        <p class="level level-${member.membershipLevel}">${getLevel(member.membershipLevel)}</p>
+      </div>
+    </div>`;
+
+  return card;
 }

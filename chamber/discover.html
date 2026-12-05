@@ -1,15 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Discover | Port Harcourt Chamber of Commerce</title>
-  <meta name="description" content="Discover Port Harcourt, the Garden City: places to visit, local culture, and business attractions in Rivers State, Nigeria.">
+  <meta name="description"
+    content="Discover Port Harcourt, the Garden City: places to visit, local culture, and business attractions in Rivers State, Nigeria.">
   <meta name="author" content="Sydney Tamunotonye">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Discover | Port Harcourt Chamber of Commerce">
-  <meta property="og:description" content="Explore the people, places, and culture that make Port Harcourt a great place to live and do business.">
+  <meta property="og:description"
+    content="Explore the people, places, and culture that make Port Harcourt a great place to live and do business.">
   <meta property="og:image" content="https://sydneytamunotonye.github.io/wdd231/chamber/images/og-home.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -22,14 +25,18 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@600;700&display=swap"
+    rel="stylesheet">
 
   <link rel="stylesheet" href="styles/normalize.css">
   <link rel="stylesheet" href="styles/small.css">
   <link rel="stylesheet" href="styles/larger.css">
 
   <script src="scripts/common.js" defer></script>
+  <script src="scripts/discover.mjs" type="module"></script>
 </head>
+
 <body>
   <header class="site-header">
     <div class="header-wrap">
@@ -50,22 +57,31 @@
       <div class="header-tools">
         <button class="theme-btn" id="themeBtn" type="button" aria-label="Dark mode" aria-pressed="false">
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
-            <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
           </svg>
         </button>
-        <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-controls="siteNav" aria-expanded="false"></button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-controls="siteNav"
+          aria-expanded="false"></button>
       </div>
     </div>
   </header>
 
   <main>
     <h1>Discover Port Harcourt</h1>
-    <p class="intro">
-      Our guide to the attractions, culture, and history of the Garden City is coming soon.
-      In the meantime, browse our <a href="directory.html">member directory</a> or
-      <a href="join.html">join the chamber</a>.
-    </p>
+
+    <div class="visit-message">
+      <p class="intro">
+        Port Harcourt, the Garden City, is the capital of Rivers State and the commercial
+        heart of the Niger Delta. More than 3 million people live in the metro area, a
+        young, energetic population drawn by oil, shipping, technology, and trade.
+      </p>
+      <p id="visitMessage" class="visit-note" role="status" aria-live="polite"></p>
+    </div>
+
+    <section class="place-grid" id="discoverCards" aria-label="Places of interest in Port Harcourt">
+      <p class="status">Loading places of interest&hellip;</p>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -99,4 +115,5 @@
     </div>
   </footer>
 </body>
+
 </html>

@@ -52,6 +52,49 @@
   .join-form .submit-btn {
     width: auto;
   }
+
+  /* Discover: images beside the text, card sides alternate down the page */
+  .place-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "place1" "place2" "place3" "place4" "place5" "place6" "place7" "place8";
+    gap: 1.25rem;
+  }
+
+  .place {
+    grid-template-columns: 16rem minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: 1.25rem;
+  }
+
+  .place figure {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    margin: 0;
+  }
+
+  .place h2,
+  .place address,
+  .place p,
+  .learn-more {
+    grid-column: 2;
+  }
+
+  .place h2 {
+    margin-bottom: 0.35rem;
+  }
+
+  /* Every other card flips so the picture sits on the right */
+  .place:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr) 16rem;
+  }
+
+  .place:nth-child(even) figure {
+    grid-column: 2;
+  }
+
+  .place:nth-child(even) :is(h2, address, p, .learn-more) {
+    grid-column: 1;
+  }
 }
 
 @media screen and (min-width: 56em) {
@@ -121,7 +164,7 @@
     font-size: 2.4rem;
   }
 
-  /* List view becomes a one-line row per member */
+  /* list view */
   .listing .member {
     display: grid;
     grid-template-columns: 1.1fr 1.6fr 1fr 1.4fr;
@@ -149,6 +192,64 @@
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+  }
+
+  /* Discover: five rows of three columns with the wide image in the middle */
+  .place-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      "place1 place2 place3"
+      "place4 place5 place6"
+      "place7 place8 place8"
+      "place7 . ."
+      "place7 . .";
+    grid-template-rows: auto auto auto minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .place,
+  .place:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr auto;
+  }
+
+  .place figure,
+  .place:nth-child(even) figure {
+    grid-column: 1;
+    grid-row: 1;
+    margin-bottom: 0.75rem;
+  }
+
+  .place :is(h2, address, p, .learn-more),
+  .place:nth-child(even) :is(h2, address, p, .learn-more) {
+    grid-column: 1;
+  }
+
+  /* The card that spans two rows grows to fill the space beside it */
+  .place:nth-child(8) {
+    grid-template-rows: auto auto auto 1fr auto;
+  }
+
+  .place:nth-child(8) figure img {
+    height: 100%;
+    min-height: 14rem;
+  }
+
+  /* Hover effect for the gallery pictures, desktop view only */
+  .place figure {
+    overflow: hidden;
+    border-radius: 0.5rem;
+  }
+
+  .place figure img {
+    border-radius: 0;
+    transition: transform 0.4s ease, filter 0.4s ease;
+  }
+
+  .place:hover figure img,
+  .place:focus-within figure img {
+    transform: scale(1.08) rotate(-1.5deg);
+    filter: saturate(1.25) contrast(1.05);
   }
 }
 

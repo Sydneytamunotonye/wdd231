@@ -1,10 +1,11 @@
+// footer dates
 const yearSpan = document.querySelector("#currentyear");
 const modifiedP = document.querySelector("#lastModified");
 
 yearSpan.textContent = new Date().getFullYear();
 modifiedP.textContent = `Last Modification: ${document.lastModified}`;
 
-// ---------- Hamburger menu ----------
+// hamburger menu
 const menuBtn = document.querySelector("#menuBtn");
 const siteNav = document.querySelector("#siteNav");
 
@@ -13,7 +14,7 @@ menuBtn.addEventListener("click", () => {
   menuBtn.setAttribute("aria-expanded", isOpen);
 });
 
-// ---------- Light / dark theme ----------
+// dark mode
 const themeBtn = document.querySelector("#themeBtn");
 const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
 
@@ -30,7 +31,7 @@ const savedTheme = localStorage.getItem("chamber-theme");
 if (savedTheme) {
   applyTheme(savedTheme);
 } else {
-  themeBtn.setAttribute("aria-pressed", currentTheme() === "dark");
+  applyTheme(currentTheme());
 }
 
 themeBtn.addEventListener("click", () => {

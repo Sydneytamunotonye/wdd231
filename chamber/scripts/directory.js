@@ -1,31 +1,34 @@
 import { getMembers, buildMemberCard } from "./members.mjs";
 
-const membersSection = document.querySelector("#members");
+const cards = document.querySelector("#members");
 const gridBtn = document.querySelector("#gridBtn");
 const listBtn = document.querySelector("#listBtn");
 
-async function showMembers() {
+async function displayMembers() {
   try {
     const members = await getMembers();
-    membersSection.replaceChildren(...members.map((member) => buildMemberCard(member)));
+    cards.innerHTML = "";
+    members.forEach((member) => {
+      cards.appendChild(buildMemberCard(member));
+    });
   } catch (error) {
-    membersSection.innerHTML = `<p class="status">Sorry, the member directory could not be loaded right now.</p>`;
-    console.error("Could not load members:", error);
+    cards.innerHTML = `<p class="status">The member list could not be loaded.</p>`;
+    console.log(error);
   }
 }
 
-// ---------- Grid / List toggle ----------
-function setView(view) {
-  const isGrid = view === "grid";
-  membersSection.classList.toggle("gallery", isGrid);
-  membersSection.classList.toggle("listing", !isGrid);
-  gridBtn.setAttribute("aria-pressed", isGrid);
-  listBtn.setAttribute("aria-pressed", !isGrid);
-  localStorage.setItem("chamber-directory-view", view);
-}
+gridBtn.addEventListener("click", () => {
+  cards.classList.add("gallery");
+  cards.classList.remove("listing");
+  gridBtn.setAttribute("aria-pressed", "true");
+  listBtn.setAttribute("aria-pressed", "false");
+});
 
-gridBtn.addEventListener("click", () => setView("grid"));
-listBtn.addEventListener("click", () => setView("list"));
+listBtn.addEventListener("click", () => {
+  cards.classList.add("listing");
+  cards.classList.remove("gallery");
+  listBtn.setAttribute("aria-pressed", "true");
+  gridBtn.setAttribute("aria-pressed", "false");
+});
 
-setView(localStorage.getItem("chamber-directory-view") === "list" ? "list" : "grid");
-showMembers();
+displayMembers();

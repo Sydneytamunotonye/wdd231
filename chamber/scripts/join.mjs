@@ -3,10 +3,8 @@ document.querySelector("#timestamp").value = new Date().toISOString();
 const links = document.querySelectorAll(".level-link");
 
 links.forEach((link) => {
-  link.addEventListener("click", (event) => {
-    event.preventDefault();
-    const modal = document.getElementById(link.dataset.modal);
-    modal.showModal();
+  link.addEventListener("click", () => {
+    document.getElementById(link.dataset.modal).showModal();
   });
 });
 

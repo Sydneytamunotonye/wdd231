@@ -50,50 +50,6 @@
   .join-form .submit-btn {
     width: auto;
   }
-
-  .place-grid {
-    grid-template-columns: 1fr;
-    grid-template-areas: "place1" "place2" "place3" "place4" "place5" "place6" "place7" "place8";
-    gap: 1.25rem;
-  }
-
-  .place {
-    grid-template-columns: 16rem 1fr;
-    grid-template-rows: auto auto 1fr auto;
-    column-gap: 1.25rem;
-  }
-
-  .place figure {
-    grid-column: 1;
-    grid-row: 1 / -1;
-    margin: 0;
-  }
-
-  .place h2,
-  .place address,
-  .place p,
-  .learn-more {
-    grid-column: 2;
-  }
-
-  .place h2 {
-    margin-bottom: 0.35rem;
-  }
-
-  .place:nth-child(even) {
-    grid-template-columns: 1fr 16rem;
-  }
-
-  .place:nth-child(even) figure {
-    grid-column: 2;
-  }
-
-  .place:nth-child(even) h2,
-  .place:nth-child(even) address,
-  .place:nth-child(even) p,
-  .place:nth-child(even) .learn-more {
-    grid-column: 1;
-  }
 }
 
 @media screen and (min-width: 56em) {
@@ -181,53 +137,6 @@
 
   .listing .label {
     display: none;
-  }
-
-  .place-grid {
-    grid-template-columns: 1fr 1fr 1fr;
-    grid-template-areas:
-      "place1 place2 place3"
-      "place4 place5 place6"
-      "place7 place8 place8";
-    gap: 1.5rem;
-  }
-
-  .place,
-  .place:nth-child(even) {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto auto 1fr auto;
-  }
-
-  .place figure,
-  .place:nth-child(even) figure {
-    grid-column: 1;
-    grid-row: 1;
-    margin-bottom: 0.75rem;
-  }
-
-  .place h2,
-  .place address,
-  .place p,
-  .place .learn-more,
-  .place:nth-child(even) h2,
-  .place:nth-child(even) address,
-  .place:nth-child(even) p,
-  .place:nth-child(even) .learn-more {
-    grid-column: 1;
-  }
-
-  .place figure {
-    overflow: hidden;
-    border-radius: 0.5rem;
-  }
-
-  .place figure img {
-    border-radius: 0;
-    transition: transform 0.3s;
-  }
-
-  .place:hover figure img {
-    transform: scale(1.05);
   }
 }
 

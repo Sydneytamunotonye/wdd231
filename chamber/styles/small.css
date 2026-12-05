@@ -492,99 +492,6 @@ main {
 }
 
 
-.visit-message {
-  margin-bottom: 1.25rem;
-}
-
-.visit-message .intro {
-  margin-bottom: 0.75rem;
-}
-
-.visit-note {
-  margin: 0;
-  padding: 0.7rem 1rem;
-  font-weight: 700;
-  background-color: var(--surface-alt);
-}
-
-.place-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-areas:
-    "place1 place2"
-    "place3 place3"
-    "place4 place4"
-    "place7 place5"
-    "place6 place8";
-  gap: 1rem;
-}
-
-.place {
-  display: grid;
-  align-content: start;
-  padding: 0.85rem;
-  background-color: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-
-.place h2 {
-  margin: 0 0 0.6rem;
-  font-size: 1.05rem;
-  text-align: left;
-}
-
-.place figure {
-  margin: 0 0 0.6rem;
-}
-
-.place figure img {
-  width: 100%;
-  height: auto;
-  border-radius: 0.5rem;
-}
-
-.photo-credits {
-  margin: 1.5rem 0 0;
-  font-size: 0.75rem;
-  color: var(--muted);
-}
-
-.place figcaption {
-  margin-top: 0.25rem;
-  font-size: 0.7rem;
-  color: var(--muted);
-}
-
-.place address {
-  margin-bottom: 0.4rem;
-  font-size: 0.8rem;
-  font-style: normal;
-  font-weight: 700;
-  color: var(--muted);
-}
-
-.place p {
-  margin: 0 0 0.75rem;
-  font-size: 0.85rem;
-}
-
-.learn-more {
-  justify-self: start;
-  padding: 0.45rem 1.1rem;
-  font-weight: 700;
-  color: #ffffff;
-  background-color: var(--primary);
-  border: none;
-  border-radius: 0.5rem;
-  cursor: pointer;
-}
-
-.learn-more:hover {
-  background-color: var(--primary-dark);
-}
-
-
 .join-layout {
   display: grid;
   gap: 1.5rem;
@@ -745,7 +652,15 @@ main {
 }
 
 .level-link {
+  padding: 0;
+  font-family: var(--body-font);
+  font-size: 1rem;
   font-weight: 700;
+  color: var(--link);
+  text-decoration: underline;
+  background: none;
+  border: none;
+  cursor: pointer;
 }
 
 

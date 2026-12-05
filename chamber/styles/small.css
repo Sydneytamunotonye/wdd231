@@ -22,7 +22,7 @@
   --max-width: 75rem;
 }
 
-:root[data-theme="dark"] {
+body.dark {
   --bg: #101814;
   --surface: #18231e;
   --surface-alt: #213229;
@@ -36,26 +36,7 @@
   --shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #101814;
-    --surface: #18231e;
-    --surface-alt: #213229;
-    --text: #e8eee9;
-    --muted: #b3c1b9;
-    --link: #8adbb1;
-    --line: #34493f;
-    --header-bg: #07301f;
-    --footer-bg: #07301f;
-    --error: #ff9b91;
-    --shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
-  }
-}
-
-
-*,
-*::before,
-*::after {
+* {
   box-sizing: border-box;
 }
 
@@ -88,20 +69,8 @@ h1 {
 
 a {
   color: var(--link);
-  text-underline-offset: 0.18em;
-  overflow-wrap: anywhere;
 }
 
-a:hover {
-  text-decoration-thickness: 2px;
-}
-
-:focus-visible {
-  outline: 3px solid var(--secondary);
-  outline-offset: 2px;
-}
-
-/* Header and navigation */
 
 .site-header {
   background-color: var(--header-bg);
@@ -120,8 +89,7 @@ a:hover {
 }
 
 .brand {
-  flex: 1 1 0;
-  min-width: 0;
+  flex: 1;
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -132,9 +100,7 @@ a:hover {
 .brand img {
   width: 2.75rem;
   height: 2.75rem;
-  flex-shrink: 0;
-  border-radius: 0.6rem;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
+  border-radius: 8px;
 }
 
 .brand-name {
@@ -149,7 +115,6 @@ a:hover {
 }
 
 .header-tools {
-  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 0.4rem;
@@ -157,37 +122,28 @@ a:hover {
 
 .theme-btn,
 .menu-btn {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 44px;
+  height: 44px;
   padding: 0;
-  background: transparent;
+  background: none;
   color: var(--header-text);
-  border: 2px solid transparent;
-  border-radius: 0.5rem;
+  border: none;
   cursor: pointer;
 }
 
-.theme-btn:hover,
-.menu-btn:hover {
-  border-color: var(--secondary);
-}
-
 .menu-btn::before {
-  content: "\2630";
+  content: "☰";
   font-size: 1.6rem;
-  line-height: 1;
 }
 
-.menu-btn[aria-expanded="true"]::before {
-  content: "\2715";
+.menu-btn.open::before {
+  content: "X";
   font-size: 1.4rem;
 }
 
 .site-nav {
   order: 3;
-  flex-basis: 100%;
+  width: 100%;
   display: none;
 }
 
@@ -214,14 +170,10 @@ a:hover {
   background-color: rgba(255, 255, 255, 0.1);
 }
 
-/* current page */
 .site-nav a.active {
   color: var(--secondary);
-  box-shadow: inset 4px 0 0 var(--secondary);
-  padding-left: 0.9rem;
 }
 
-/* Main */
 
 main {
   max-width: var(--max-width);
@@ -234,7 +186,6 @@ main {
   margin: 0 0 1.25rem;
 }
 
-/* Grid / List buttons */
 .view-toggle {
   display: flex;
   justify-content: center;
@@ -269,13 +220,11 @@ main {
   color: var(--muted);
 }
 
-
 .members {
   display: grid;
   gap: 1rem;
 }
 
-.member,
 .card {
   background-color: var(--surface);
   border: 1px solid var(--line);
@@ -284,7 +233,12 @@ main {
   overflow: hidden;
 }
 
-.member-head,
+.member {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
 .card h2 {
   padding: 0.85rem 1rem 0.6rem;
   text-align: center;
@@ -292,15 +246,21 @@ main {
   border-bottom: 1px solid var(--line);
 }
 
-.member :is(h2, h3),
+.member-head {
+  padding: 0.75rem 1rem 0;
+}
+
+.member h2,
+.member h3,
 .card h2 {
   font-size: 1.2rem;
   margin: 0;
 }
 
 .tagline {
-  margin: 0.15rem 0 0;
+  margin: 0;
   font-size: 0.875rem;
+  font-style: italic;
   color: var(--muted);
 }
 
@@ -312,15 +272,16 @@ main {
 }
 
 .member-body img {
-  width: 4.5rem;
-  height: 4.5rem;
-  flex-shrink: 0;
-  border-radius: 0.5rem;
+  width: 72px;
+  height: 72px;
 }
 
 .member-info {
-  min-width: 0;
   font-size: 0.9rem;
+}
+
+.member-info a {
+  word-break: break-all;
 }
 
 .member-info p {
@@ -331,28 +292,6 @@ main {
   font-weight: 700;
 }
 
-.level {
-  display: inline-block;
-  margin: 0.3rem 0 0;
-  padding: 0.1rem 0.65rem;
-  font-size: 0.78rem;
-  font-weight: 700;
-  border-radius: 999px;
-  background-color: var(--surface-alt);
-  color: var(--text);
-}
-
-.level-3 {
-  background-color: #f2b632;
-  color: #2b1d00;
-}
-
-.level-2 {
-  background-color: #d5dce2;
-  color: #1f2a33;
-}
-
-/* Member list view */
 
 .members.listing {
   gap: 0;
@@ -364,7 +303,6 @@ main {
 .listing .member {
   border: 0;
   border-radius: 0;
-  box-shadow: none;
   padding: 0.85rem 1rem;
 }
 
@@ -376,9 +314,6 @@ main {
 .listing .member-body {
   display: block;
   padding: 0;
-  text-align: left;
-  background: none;
-  border: 0;
 }
 
 .listing .member h2 {
@@ -397,7 +332,6 @@ main {
   margin: 0 0 0.15rem;
 }
 
-/* Home: hero and call to action */
 
 .hero {
   position: relative;
@@ -411,7 +345,6 @@ main {
   border-radius: var(--radius);
 }
 
-/* On phones the text panel overlaps the bottom of the image */
 .hero-text {
   position: relative;
   margin: -3rem 0.75rem 0;
@@ -439,19 +372,12 @@ main {
   font-weight: 700;
   text-decoration: none;
   border-radius: 0.5rem;
-  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .cta-btn:hover {
   background-color: #ffdc7a;
-  transform: translateY(-2px);
 }
 
-.cta-btn:focus-visible {
-  outline-color: #ffffff;
-}
-
-/* Home: events and weather cards */
 
 .home-grid {
   display: grid;
@@ -472,8 +398,7 @@ main {
 
 .event-list,
 .forecast-list {
-  padding-top: 0.25rem;
-  padding-bottom: 0.25rem;
+  padding: 0;
 }
 
 .event,
@@ -494,7 +419,6 @@ main {
 }
 
 .event time {
-  flex-shrink: 0;
   width: 3.4rem;
   padding: 0.35rem 0;
   background-color: var(--primary);
@@ -511,7 +435,6 @@ main {
   display: block;
   font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 .event h3 {
@@ -555,33 +478,26 @@ main {
 .weather-desc {
   font-weight: 700;
   font-size: 1.1rem;
+  text-transform: capitalize;
 }
 
 .forecast-list li {
-  display: grid;
-  grid-template-columns: 1fr auto auto;
+  display: flex;
+  justify-content: space-between;
   gap: 1rem;
-  align-items: baseline;
+  text-transform: capitalize;
 }
 
 .forecast-list .day {
   font-weight: 700;
 }
 
-.forecast-list .label {
-  font-weight: 400;
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
-/* Home: member spotlights */
 
 .spotlight-section>h2 {
   font-size: 1.5rem;
   margin-bottom: 1rem;
 }
 
-/* Discover: places of interest */
 
 .visit-message {
   margin-bottom: 1.25rem;
@@ -595,13 +511,9 @@ main {
   margin: 0;
   padding: 0.7rem 1rem;
   font-weight: 700;
-  color: var(--text);
   background-color: var(--surface-alt);
-  border-left: 6px solid var(--primary);
-  border-radius: 0.5rem;
 }
 
-/* Small screens: two cards side by side, rows staggered left and right */
 .place-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -615,9 +527,7 @@ main {
 }
 
 .place {
-  grid-area: var(--area);
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   padding: 0.85rem;
   background-color: var(--surface);
@@ -639,9 +549,13 @@ main {
 .place figure img {
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
   border-radius: 0.5rem;
+}
+
+.place figcaption {
+  margin-top: 0.25rem;
+  font-size: 0.7rem;
+  color: var(--muted);
 }
 
 .place address {
@@ -660,21 +574,18 @@ main {
 .learn-more {
   justify-self: start;
   padding: 0.45rem 1.1rem;
-  font-family: var(--body-font);
   font-weight: 700;
   color: #ffffff;
   background-color: var(--primary);
-  border: 2px solid var(--primary);
+  border: none;
   border-radius: 0.5rem;
   cursor: pointer;
 }
 
-.learn-more:hover,
-.learn-more:focus-visible {
+.learn-more:hover {
   background-color: var(--primary-dark);
 }
 
-/* Join: application form */
 
 .join-layout {
   display: grid;
@@ -709,7 +620,9 @@ main {
   font-weight: 600;
 }
 
-.join-form :is(input, select, textarea) {
+.join-form input,
+.join-form select,
+.join-form textarea {
   display: block;
   width: 100%;
   margin-top: 0.3rem;
@@ -727,14 +640,14 @@ main {
   resize: vertical;
 }
 
-.join-form :is(input, select, textarea):focus {
+.join-form input:focus,
+.join-form select:focus,
+.join-form textarea:focus {
   border-color: var(--link);
 }
 
-/* Only flag a field after the user has interacted with it */
-.join-form :is(input, select, textarea):user-invalid {
+.join-form input:user-invalid {
   border-color: var(--error);
-  box-shadow: inset 4px 0 0 var(--error);
 }
 
 .join-form .submit-btn {
@@ -746,7 +659,7 @@ main {
   font-weight: 700;
   color: #ffffff;
   background-color: var(--primary);
-  border: 2px solid var(--primary);
+  border: none;
   border-radius: 0.5rem;
   cursor: pointer;
 }
@@ -755,7 +668,6 @@ main {
   background-color: var(--primary-dark);
 }
 
-/* Join: membership level cards */
 
 .levels {
   display: grid;
@@ -768,34 +680,31 @@ main {
   margin: 0;
 }
 
-:is(.level-card, .level-modal).np {
-  --accent: #2f9e6a;
-}
-
-:is(.level-card, .level-modal).bronze {
-  --accent: #b0703c;
-}
-
-:is(.level-card, .level-modal).silver {
-  --accent: #9aa5ad;
-}
-
-:is(.level-card, .level-modal).gold {
-  --accent: #f2b632;
-}
-
 .level-card {
   padding: 1rem 1.25rem;
   background-color: var(--surface);
   border: 1px solid var(--line);
-  border-top: 6px solid var(--accent);
+  border-top: 6px solid var(--primary);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  animation: level-in 0.7s ease-out both;
+  animation: slide-in 0.7s ease-out both;
 }
 
-/* The cards arrive one after another when the page loads
-   (the h2 is the first child of .levels, so the cards are children 2 to 5) */
+.np {
+  border-top-color: #2f9e6a;
+}
+
+.bronze {
+  border-top-color: #b0703c;
+}
+
+.silver {
+  border-top-color: #9aa5ad;
+}
+
+.gold {
+  border-top-color: #f2b632;
+}
+
 .level-card:nth-child(2) {
   animation-delay: 0.2s;
 }
@@ -812,17 +721,15 @@ main {
   animation-delay: 0.8s;
 }
 
-@keyframes level-in {
+@keyframes slide-in {
   from {
     opacity: 0;
-    transform: translateY(1.5rem);
-    background-color: var(--surface-alt);
+    transform: translateY(20px);
   }
 
   to {
     opacity: 1;
-    transform: none;
-    background-color: var(--surface);
+    transform: translateY(0);
   }
 }
 
@@ -840,21 +747,20 @@ main {
   font-weight: 700;
 }
 
-/* Join: membership benefit modals */
 
 .level-modal {
-  width: min(32rem, calc(100% - 2rem));
+  width: 90%;
+  max-width: 32rem;
   padding: 1.5rem;
   color: var(--text);
   background-color: var(--surface);
   border: 0;
-  border-top: 8px solid var(--accent);
+  border-top: 8px solid var(--primary);
   border-radius: var(--radius);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
 .level-modal::backdrop {
-  background-color: rgba(7, 30, 20, 0.65);
+  background-color: rgba(0, 0, 0, 0.6);
 }
 
 .level-modal .fee {
@@ -874,11 +780,10 @@ main {
 
 .close-btn {
   padding: 0.55rem 1.5rem;
-  font-family: var(--body-font);
   font-weight: 700;
   color: #ffffff;
   background-color: var(--primary);
-  border: 2px solid var(--primary);
+  border: none;
   border-radius: 0.5rem;
   cursor: pointer;
 }
@@ -887,7 +792,6 @@ main {
   background-color: var(--primary-dark);
 }
 
-/* Thank you: application summary */
 
 .summary {
   max-width: 40rem;
@@ -900,7 +804,8 @@ main {
   margin: 0;
 }
 
-.summary-list :is(dt, dd) {
+.summary-list dt,
+.summary-list dd {
   margin: 0;
   padding: 0.55rem 0;
   border-bottom: 1px solid var(--line);
@@ -912,18 +817,13 @@ main {
 }
 
 .summary-list dd {
-  overflow-wrap: anywhere;
-}
-
-.summary-list :is(dt, dd):nth-last-child(-n + 2) {
-  border-bottom: 0;
+  word-break: break-all;
 }
 
 .back-link {
   margin: 0;
 }
 
-/* Footer */
 
 .site-footer {
   background-color: var(--footer-bg);
@@ -956,28 +856,10 @@ main {
   gap: 1rem;
 }
 
-.social a {
-  display: block;
-  border-radius: 50%;
-  transition: transform 0.2s ease;
-}
-
 .social a:hover {
-  transform: translateY(-3px);
+  opacity: 0.8;
 }
 
 .dev-info p {
   margin: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-  .social a,
-  .cta-btn {
-    transition: none;
-  }
-
-  .level-card {
-    animation: none;
-  }
 }

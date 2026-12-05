@@ -1,58 +1,66 @@
 export const places = [
   {
-    "name": "Garden City Waterfront",
-    "address": "2 Circular Road, Old GRA, Port Harcourt",
-    "description": "The shaded promenade along the Bonny River where sunset boat rides leave and open-air seafood grills serve fresh fish and plantain every evening.",
-    "image": "garden-city-waterfront.webp",
-    "alt": "Illustrated view of the Port Harcourt creek waterfront at dusk"
+    "name": "Bonny River Waterfront",
+    "address": "Bonny River, Port Harcourt",
+    "description": "The Bonny River runs along the south side of the city. It is a good place to sit in the evening and watch the boats and the sunset.",
+    "image": "bonny-river.webp",
+    "alt": "Sunset over the Bonny River with a boat on the water",
+    "credit": "Kentroot5, CC BY-SA 4.0"
   },
   {
-    "name": "Rumuokoro Market",
-    "address": "Ikwerre Road, Rumuokoro, Port Harcourt",
-    "description": "One of the busiest trading hubs in the city, with produce, fabrics, and hardware stalls that open before sunrise and stay lively until dark.",
-    "image": "rumuokoro-market.webp",
-    "alt": "Illustrated market stalls along Ikwerre Road in Rumuokoro"
+    "name": "Creek Road Market",
+    "address": "Creek Road, Port Harcourt Township",
+    "description": "One of the oldest markets in the city. Traders sell fresh fish, yams, vegetables, and just about everything else.",
+    "image": "creek-road-market.webp",
+    "alt": "A market stall on Creek Road with umbrellas and goods for sale",
+    "credit": "TamunoIyowunaA, CC BY 4.0"
   },
   {
     "name": "Pleasure Park",
-    "address": "PHAB Junction, Aba Road, Port Harcourt",
-    "description": "The Garden City's best-known park: walking trails, picnic lawns, a playground, and a lake where families gather on weekend afternoons.",
+    "address": "Aba Road, Port Harcourt",
+    "description": "A big public park with lawns, a lake, water slides, and play areas. It gets busy with families on weekends.",
     "image": "pleasure-park.webp",
-    "alt": "Illustrated green park lawns and trees at Pleasure Park"
+    "alt": "Palm trees and the water slide tower at Pleasure Park",
+    "credit": "MediaMOF, CC BY-SA 4.0"
   },
   {
-    "name": "Okrika Waterfront",
-    "address": "Jetty Road, Okrika Island, Rivers State",
-    "description": "A working fishing and boat-building community across the creek, reached by ferry and known for smoked fish, canoes, and riverfront views.",
-    "image": "okrika-waterfront.webp",
-    "alt": "Illustrated wooden fishing boats along the Okrika waterfront"
+    "name": "Okrika",
+    "address": "Okrika, Rivers State",
+    "description": "An island town south-east of Port Harcourt. Many people here make their living from fishing and the waterways around the island.",
+    "image": "okrika.webp",
+    "alt": "Aerial view of Okrika town and the water around it",
+    "credit": "Sotonye, CC BY-SA 3.0"
   },
   {
-    "name": "Trans-Amadi Industrial Layout",
-    "address": "Trans-Amadi Layout, Port Harcourt",
-    "description": "The commercial engine of the state, home to manufacturers, oil service companies, freight depots, and the city's largest export terminals.",
-    "image": "trans-amadi-layout.webp",
-    "alt": "Illustrated warehouses and factories in the Trans-Amadi industrial area"
+    "name": "Mile 1 Market",
+    "address": "Ikwerre Road, Mile 1, Diobu",
+    "description": "A large and crowded market in Diobu. Go early in the day for the best prices on food, clothes, and household items.",
+    "image": "mile-one-market.webp",
+    "alt": "Colourful umbrellas over the stalls at Mile 1 Market",
+    "credit": "Berekara U. Pius, CC BY-SA 4.0"
   },
   {
-    "name": "Ikeya Game Reserve",
-    "address": "Ikeya, Oyigbo Local Government Area, Rivers State",
-    "description": "More than 400 square kilometres of rainforest and mangrove, with chimpanzees, monkeys, and guided walks through the Niger Delta canopy.",
-    "image": "ikeya-forest.webp",
-    "alt": "Illustrated rainforest trees in the Ikeya Game Reserve"
+    "name": "Isaac Boro Park",
+    "address": "Port Harcourt Township",
+    "description": "A quiet park with tall palm trees and a monument to Isaac Adaka Boro, a well known Niger Delta activist.",
+    "image": "isaac-boro-park.webp",
+    "alt": "The monument at Isaac Boro Park between rows of palm trees",
+    "credit": "MediaMOF, CC BY-SA 4.0"
   },
   {
-    "name": "National Museum Port Harcourt",
-    "address": "1 Museum Road, Old GRA, Port Harcourt",
-    "description": "Galleries of Niger Delta masks, bronzes, textiles, and dugout canoes that trace the region's trading and river cultures across centuries.",
-    "image": "national-museum.webp",
-    "alt": "Illustrated museum columns on Museum Road in Port Harcourt"
+    "name": "Nembe Waterside",
+    "address": "Nembe Waterside, Port Harcourt",
+    "description": "A busy jetty where boats leave for Bonny, Nembe, and other river towns that cannot be reached by road.",
+    "image": "nembe-waterside.webp",
+    "alt": "Wooden passenger boats tied up at Nembe Waterside",
+    "credit": "Wejike7, CC0"
   },
   {
     "name": "Port Harcourt International Airport",
-    "address": "Omagwa, Ikwerre Local Government Area, Rivers State",
-    "description": "The region's main gateway for visitors and business travellers, about 30 kilometres from the city centre with daily flights to Lagos and Abuja.",
+    "address": "Omagwa, Ikwerre, Rivers State",
+    "description": "The main airport for the city, located north of town at Omagwa. There are daily flights to Lagos and Abuja.",
     "image": "port-harcourt-airport.webp",
-    "alt": "Illustrated airport terminal with a plane at Port Harcourt International Airport"
+    "alt": "The front of the terminal building at Port Harcourt International Airport",
+    "credit": "Masssly, CC BY-SA 4.0"
   }
 ];

@@ -1,31 +1,23 @@
 import { getMembers, buildMemberCard } from "./members.mjs";
 import { showWeather } from "./weather.mjs";
 
-const spotlightBox = document.querySelector("#spotlights");
-const spotlightCount = 3;
+const spotlights = document.querySelector("#spotlights");
 
-function shuffle(items) {
-  const copy = [...items];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
-
-async function showSpotlights() {
+async function displaySpotlights() {
   try {
     const members = await getMembers();
-    const featured = shuffle(members.filter((member) => member.membershipLevel >= 2)).slice(0, spotlightCount);
-    spotlightBox.innerHTML = "";
-    featured.forEach((member) => {
-      spotlightBox.appendChild(buildMemberCard(member, true));
+    const goldSilver = members.filter((member) => member.membershipLevel >= 2);
+    goldSilver.sort(() => Math.random() - 0.5);
+
+    spotlights.innerHTML = "";
+    goldSilver.slice(0, 3).forEach((member) => {
+      spotlights.appendChild(buildMemberCard(member, true));
     });
   } catch (error) {
-    spotlightBox.innerHTML = `<p class="status">Sorry, member spotlights could not be loaded right now.</p>`;
-    console.error("Could not load spotlights:", error);
+    spotlights.innerHTML = `<p class="status">The spotlights could not be loaded.</p>`;
+    console.log(error);
   }
 }
 
-showSpotlights();
+displaySpotlights();
 showWeather(document.querySelector("#currentWeather"), document.querySelector("#forecast"));

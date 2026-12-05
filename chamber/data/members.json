@@ -6,7 +6,7 @@
     "phone": "+234 803 555 0141",
     "email": "hello@gardencitylogistics.ng",
     "website": "https://www.gardencitylogistics.ng",
-    "image": "garden-city-logistics.svg",
+    "image": "garden-city-logistics.jpg",
     "membershipLevel": 3,
     "industry": "Logistics & Shipping",
     "founded": 2009
@@ -18,7 +18,7 @@
     "phone": "+234 806 555 0172",
     "email": "reservations@bonnybaygrill.ng",
     "website": "https://www.bonnybaygrill.ng",
-    "image": "bonny-bay-grill.svg",
+    "image": "bonny-bay-grill.jpg",
     "membershipLevel": 2,
     "industry": "Restaurant",
     "founded": 2016
@@ -30,7 +30,7 @@
     "phone": "+234 809 555 0118",
     "email": "team@rumuokorotechhub.ng",
     "website": "https://www.rumuokorotechhub.ng",
-    "image": "rumuokoro-tech-hub.svg",
+    "image": "rumuokoro-tech-hub.jpg",
     "membershipLevel": 3,
     "industry": "Technology & Training",
     "founded": 2019
@@ -42,7 +42,7 @@
     "phone": "+234 802 555 0163",
     "email": "service@okrikaboatworks.ng",
     "website": "https://www.okrikaboatworks.ng",
-    "image": "okrika-boatworks.svg",
+    "image": "okrika-boatworks.jpg",
     "membershipLevel": 1,
     "industry": "Marine Services",
     "founded": 2004
@@ -54,7 +54,7 @@
     "phone": "+234 818 555 0195",
     "email": "sales@transamadisolar.ng",
     "website": "https://www.transamadisolar.ng",
-    "image": "transamadi-solar.svg",
+    "image": "transamadi-solar.jpg",
     "membershipLevel": 2,
     "industry": "Renewable Energy",
     "founded": 2014
@@ -66,7 +66,7 @@
     "phone": "+234 805 555 0127",
     "email": "orders@elelenwobakery.ng",
     "website": "https://www.elelenwobakery.ng",
-    "image": "elelenwo-bakery.svg",
+    "image": "elelenwo-bakery.jpg",
     "membershipLevel": 1,
     "industry": "Food & Bakery",
     "founded": 2011
@@ -78,7 +78,7 @@
     "phone": "+234 807 555 0184",
     "email": "print@diobuprint.ng",
     "website": "https://www.diobuprint.ng",
-    "image": "diobu-print.svg",
+    "image": "diobu-print.jpg",
     "membershipLevel": 1,
     "industry": "Printing & Graphic Design",
     "founded": 2008
@@ -90,7 +90,7 @@
     "phone": "+234 813 555 0136",
     "email": "care@mileonepharmacy.ng",
     "website": "https://www.mileonepharmacy.ng",
-    "image": "mile-one-pharmacy.svg",
+    "image": "mile-one-pharmacy.jpg",
     "membershipLevel": 2,
     "industry": "Health & Pharmacy",
     "founded": 2001
@@ -102,7 +102,7 @@
     "phone": "+234 810 555 0159",
     "email": "visit@kalabaricraft.ng",
     "website": "https://www.kalabaricraft.ng",
-    "image": "kalabari-craft.svg",
+    "image": "kalabari-craft.jpg",
     "membershipLevel": 3,
     "industry": "Arts & Culture",
     "founded": 2013

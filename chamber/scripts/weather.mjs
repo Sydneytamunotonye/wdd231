@@ -1,101 +1,74 @@
 const apiKey = "YOUR_OPENWEATHERMAP_API_KEY";
-
 const lat = 4.8156;
 const lon = 7.0498;
-const base = "https://api.openweathermap.org/data/2.5";
-const query = `lat=${lat}&lon=${lon}&units=metric&appid=${apiKey}`;
-const currentURL = `${base}/weather?${query}`;
-const forecastURL = `${base}/forecast?${query}`;
 
-async function getJSON(url) {
-  const response = await fetch(url);
-  if (!response.ok) {
-    throw new Error(`HTTP ${response.status}`);
-  }
-  return response.json();
+const weatherURL = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=metric&appid=${apiKey}`;
+const forecastURL = `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&units=metric&appid=${apiKey}`;
+
+function getTime(seconds) {
+  const date = new Date(seconds * 1000);
+  return date.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
 }
 
-const localDate = (seconds, offset) => new Date((seconds + offset) * 1000);
-const dayKey = (seconds, offset) => localDate(seconds, offset).toISOString().slice(0, 10);
-
-const timeFormat = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone: "UTC" });
-const weekdayFormat = new Intl.DateTimeFormat("en-US", { weekday: "long", timeZone: "UTC" });
-
-const degrees = (value) => `${Math.round(value)}°C`;
-const capitalize = (text) => text.replace(/\b\w/g, (letter) => letter.toUpperCase());
-
-function dailyHighLow(forecast, current) {
-  const offset = forecast.city.timezone;
-  const days = new Map();
-
-  const add = (seconds, high, low) => {
-    const key = dayKey(seconds, offset);
-    const day = days.get(key) ?? { seconds, high: -Infinity, low: Infinity };
-    day.high = Math.max(day.high, high);
-    day.low = Math.min(day.low, low);
-    days.set(key, day);
-  };
-
-  add(current.dt, current.main.temp_max, current.main.temp_min);
-  forecast.list.forEach((slot) => add(slot.dt, slot.main.temp_max, slot.main.temp_min));
-
-  return [...days.values()].slice(0, 3).map((day, index) => ({
-    label: index === 0 ? "Today" : weekdayFormat.format(localDate(day.seconds, offset)),
-    high: day.high,
-    low: day.low,
-  }));
+function getDay(text) {
+  const date = new Date(text);
+  return date.toLocaleDateString("en-US", { weekday: "long" });
 }
 
-function renderCurrent(container, current, today) {
-  const offset = current.timezone;
-  const condition = current.weather[0];
-  const description = capitalize(condition.description);
+function displayWeather(box, data) {
+  const icon = `https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png`;
+  const desc = data.weather[0].description;
 
-  container.innerHTML = `
+  box.innerHTML = `
     <div class="weather-now">
-      <img src="https://openweathermap.org/img/wn/${condition.icon}@2x.png" alt="${description}" width="100" height="100">
-      <p class="temp">${degrees(current.main.temp)}</p>
+      <img src="${icon}" alt="${desc}" width="100" height="100">
+      <p class="temp">${Math.round(data.main.temp)}°C</p>
     </div>
     <ul class="weather-details">
-      <li class="weather-desc">${description}</li>
-      <li><span class="label">High:</span> ${degrees(today.high)}</li>
-      <li><span class="label">Low:</span> ${degrees(today.low)}</li>
-      <li><span class="label">Humidity:</span> ${current.main.humidity}%</li>
-      <li><span class="label">Sunrise:</span> ${timeFormat.format(localDate(current.sys.sunrise, offset))}</li>
-      <li><span class="label">Sunset:</span> ${timeFormat.format(localDate(current.sys.sunset, offset))}</li>
+      <li class="weather-desc">${desc}</li>
+      <li><span class="label">High:</span> ${Math.round(data.main.temp_max)}°C</li>
+      <li><span class="label">Low:</span> ${Math.round(data.main.temp_min)}°C</li>
+      <li><span class="label">Humidity:</span> ${data.main.humidity}%</li>
+      <li><span class="label">Sunrise:</span> ${getTime(data.sys.sunrise)}</li>
+      <li><span class="label">Sunset:</span> ${getTime(data.sys.sunset)}</li>
     </ul>`;
 }
 
-function renderForecast(container, days) {
-  container.innerHTML = `
-    <ul class="forecast-list">
-      ${days.map((day) => `
-        <li>
-          <span class="day">${day.label}</span>
-          <span><span class="label">High</span> <strong>${degrees(day.high)}</strong></span>
-          <span><span class="label">Low</span> ${degrees(day.low)}</span>
-        </li>`).join("")}
-    </ul>`;
+function displayForecast(box, data) {
+  const days = data.list.filter((item) => item.dt_txt.includes("12:00:00")).slice(0, 3);
+
+  let html = `<ul class="forecast-list">`;
+  days.forEach((day) => {
+    html += `
+      <li>
+        <span class="day">${getDay(day.dt_txt)}</span>
+        <span><strong>${Math.round(day.main.temp)}°C</strong></span>
+        <span>${day.weather[0].description}</span>
+      </li>`;
+  });
+  html += `</ul>`;
+
+  box.innerHTML = html;
 }
 
-export async function showWeather(currentBox, forecastBox) {
-  const fail = (message) => {
-    currentBox.innerHTML = `<p class="status">${message}</p>`;
-    forecastBox.innerHTML = `<p class="status">${message}</p>`;
-  };
-
-  if (!apiKey || apiKey.startsWith("YOUR_")) {
-    fail("Weather is unavailable: no OpenWeatherMap API key has been set.");
+export async function showWeather(weatherBox, forecastBox) {
+  if (apiKey === "YOUR_OPENWEATHERMAP_API_KEY") {
+    weatherBox.innerHTML = `<p class="status">Weather is not available yet.</p>`;
+    forecastBox.innerHTML = `<p class="status">Forecast is not available yet.</p>`;
     return;
   }
 
   try {
-    const [current, forecast] = await Promise.all([getJSON(currentURL), getJSON(forecastURL)]);
-    const days = dailyHighLow(forecast, current);
-    renderCurrent(currentBox, current, days[0]);
-    renderForecast(forecastBox, days);
+    const response = await fetch(weatherURL);
+    const data = await response.json();
+    displayWeather(weatherBox, data);
+
+    const response2 = await fetch(forecastURL);
+    const data2 = await response2.json();
+    displayForecast(forecastBox, data2);
   } catch (error) {
-    fail("Sorry, the weather could not be loaded right now.");
-    console.error("Could not load weather:", error);
+    weatherBox.innerHTML = `<p class="status">The weather could not be loaded.</p>`;
+    forecastBox.innerHTML = "";
+    console.log(error);
   }
 }

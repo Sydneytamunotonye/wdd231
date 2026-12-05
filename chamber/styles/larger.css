@@ -8,12 +8,12 @@
   }
 
   .members.gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr;
   }
 
   .member-body img {
-    width: 5.5rem;
-    height: 5.5rem;
+    width: 88px;
+    height: 88px;
   }
 
   .footer-wrap {
@@ -31,18 +31,16 @@
     font-size: 2rem;
   }
 
-  /* Events across the top, weather and forecast side by side */
   .home-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr;
   }
 
   .events {
     grid-column: 1 / -1;
   }
 
-  /* Join: membership cards in a 2 x 2 grid below the form */
   .levels {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr;
   }
 
   .levels h2 {
@@ -53,15 +51,14 @@
     width: auto;
   }
 
-  /* Discover: images beside the text, card sides alternate down the page */
   .place-grid {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 1fr;
     grid-template-areas: "place1" "place2" "place3" "place4" "place5" "place6" "place7" "place8";
     gap: 1.25rem;
   }
 
   .place {
-    grid-template-columns: 16rem minmax(0, 1fr);
+    grid-template-columns: 16rem 1fr;
     grid-template-rows: auto auto 1fr auto;
     column-gap: 1.25rem;
   }
@@ -83,16 +80,18 @@
     margin-bottom: 0.35rem;
   }
 
-  /* Every other card flips so the picture sits on the right */
   .place:nth-child(even) {
-    grid-template-columns: minmax(0, 1fr) 16rem;
+    grid-template-columns: 1fr 16rem;
   }
 
   .place:nth-child(even) figure {
     grid-column: 2;
   }
 
-  .place:nth-child(even) :is(h2, address, p, .learn-more) {
+  .place:nth-child(even) h2,
+  .place:nth-child(even) address,
+  .place:nth-child(even) p,
+  .place:nth-child(even) .learn-more {
     grid-column: 1;
   }
 }
@@ -105,7 +104,7 @@
   .site-nav {
     display: block;
     order: 0;
-    flex-basis: auto;
+    width: auto;
     margin-left: auto;
   }
 
@@ -121,15 +120,13 @@
   }
 
   .site-nav a.active {
-    padding-left: 0.85rem;
-    box-shadow: inset 0 -3px 0 var(--secondary);
+    border-bottom: 3px solid var(--secondary);
   }
 
   .members.gallery {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr 1fr;
   }
 
-  /* Home: events, weather, and forecast in one row */
   .home-grid {
     grid-template-columns: 1.4fr 1fr 1fr;
     gap: 1.5rem;
@@ -139,9 +136,8 @@
     grid-column: auto;
   }
 
-  /* Join: form on the left, membership cards to the right */
   .join-layout {
-    grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 1fr);
+    grid-template-columns: 2fr 1fr;
     gap: 2rem;
     align-items: start;
   }
@@ -150,7 +146,6 @@
     grid-template-columns: 1fr;
   }
 
-  /* Home: the call to action now sits over the hero image */
   .hero-text {
     position: absolute;
     left: 2.5rem;
@@ -164,7 +159,6 @@
     font-size: 2.4rem;
   }
 
-  /* list view */
   .listing .member {
     display: grid;
     grid-template-columns: 1.1fr 1.6fr 1fr 1.4fr;
@@ -186,30 +180,21 @@
   }
 
   .listing .label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+    display: none;
   }
 
-  /* Discover: five rows of three columns with the wide image in the middle */
   .place-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr 1fr;
     grid-template-areas:
       "place1 place2 place3"
       "place4 place5 place6"
-      "place7 place8 place8"
-      "place7 . ."
-      "place7 . .";
-    grid-template-rows: auto auto auto minmax(0, 1fr) minmax(0, 1fr);
+      "place7 place8 place8";
     gap: 1.5rem;
   }
 
   .place,
   .place:nth-child(even) {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 1fr;
     grid-template-rows: auto auto auto 1fr auto;
   }
 
@@ -220,22 +205,17 @@
     margin-bottom: 0.75rem;
   }
 
-  .place :is(h2, address, p, .learn-more),
-  .place:nth-child(even) :is(h2, address, p, .learn-more) {
+  .place h2,
+  .place address,
+  .place p,
+  .place .learn-more,
+  .place:nth-child(even) h2,
+  .place:nth-child(even) address,
+  .place:nth-child(even) p,
+  .place:nth-child(even) .learn-more {
     grid-column: 1;
   }
 
-  /* The card that spans two rows grows to fill the space beside it */
-  .place:nth-child(8) {
-    grid-template-rows: auto auto auto 1fr auto;
-  }
-
-  .place:nth-child(8) figure img {
-    height: 100%;
-    min-height: 14rem;
-  }
-
-  /* Hover effect for the gallery pictures, desktop view only */
   .place figure {
     overflow: hidden;
     border-radius: 0.5rem;
@@ -243,13 +223,11 @@
 
   .place figure img {
     border-radius: 0;
-    transition: transform 0.4s ease, filter 0.4s ease;
+    transition: transform 0.3s;
   }
 
-  .place:hover figure img,
-  .place:focus-within figure img {
-    transform: scale(1.08) rotate(-1.5deg);
-    filter: saturate(1.25) contrast(1.05);
+  .place:hover figure img {
+    transform: scale(1.05);
   }
 }
 

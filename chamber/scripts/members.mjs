@@ -8,15 +8,14 @@ export async function getMembers() {
 
 function getLevel(level) {
   if (level === 3) {
-    return "Gold Member";
+    return "Gold";
   } else if (level === 2) {
-    return "Silver Member";
+    return "Silver";
   } else {
     return "Member";
   }
 }
 
-// home page cards use h3 and leave out the email
 export function buildMemberCard(member, isHome = false) {
   const card = document.createElement("article");
   card.classList.add("member");
@@ -36,13 +35,13 @@ export function buildMemberCard(member, isHome = false) {
       <p class="tagline">${member.tagline}</p>
     </div>
     <div class="member-body">
-      <img src="images/${member.image}" alt="${member.name} logo" width="200" height="200" loading="lazy">
+      <img src="images/${member.image}" alt="${member.name} logo" width="100" height="100" loading="lazy">
       <div class="member-info">
         <p class="address"><span class="label">Address: </span>${member.address}</p>
         ${email}
         <p class="phone"><span class="label">Phone: </span><a href="tel:${phoneLink}">${member.phone}</a></p>
         <p class="website"><span class="label">URL: </span><a href="${member.website}">${site}</a></p>
-        <p class="level level-${member.membershipLevel}">${getLevel(member.membershipLevel)}</p>
+        <p class="level"><span class="label">Level: </span>${getLevel(member.membershipLevel)}</p>
       </div>
     </div>`;
 

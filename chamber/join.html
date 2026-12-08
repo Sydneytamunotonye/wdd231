@@ -52,43 +52,43 @@
 
   <main>
     <h1>Join the Chamber</h1>
-    <p class="intro">Fill out the form below to apply. Fields with a <span class="req">*</span> are required.</p>
+    <p class="intro">Fill out the form below to become a member.</p>
 
     <div class="join-layout">
       <form class="join-form" action="thankyou.html" method="get">
         <fieldset>
           <legend>About You</legend>
 
-          <label>First Name <span class="req">*</span>
-            <input type="text" name="first" required>
+          <label>First Name
+            <input type="text" name="first" title="Enter your first name" autocomplete="given-name" required>
           </label>
 
-          <label>Last Name <span class="req">*</span>
-            <input type="text" name="last" required>
+          <label>Last Name
+            <input type="text" name="last" title="Enter your last name" autocomplete="family-name" required>
           </label>
 
           <label>Organizational Title
-            <input type="text" name="orgtitle" pattern="[A-Za-z\- ]{7,}" title="At least 7 letters, hyphens, or spaces">
+            <input type="text" name="orgtitle" title="At least 7 letters, hyphens, or spaces" autocomplete="organization-title" pattern="[A-Za-z\- ]{7,}">
           </label>
 
-          <label>Email Address <span class="req">*</span>
-            <input type="email" name="email" required>
+          <label>Email
+            <input type="email" name="email" title="Enter your email address" autocomplete="email" placeholder="name@example.com" required>
           </label>
 
-          <label>Mobile Phone Number <span class="req">*</span>
-            <input type="tel" name="phone" required>
+          <label>Mobile Phone
+            <input type="tel" name="phone" title="Enter your mobile phone number" autocomplete="tel" required>
           </label>
         </fieldset>
 
         <fieldset>
           <legend>About Your Business</legend>
 
-          <label>Business Name <span class="req">*</span>
-            <input type="text" name="business" required>
+          <label>Business Name
+            <input type="text" name="business" title="Enter your business name" autocomplete="organization" required>
           </label>
 
-          <label>Membership Level <span class="req">*</span>
-            <select name="membership" required>
+          <label>Membership Level
+            <select name="membership" title="Choose a membership level" required>
               <option value="">Choose a level</option>
               <option value="np">NP Membership</option>
               <option value="bronze">Bronze Membership</option>
@@ -98,88 +98,92 @@
           </label>
 
           <label>Business Description
-            <textarea name="description" rows="4"></textarea>
+            <textarea name="description" title="Tell us about your business" rows="4"></textarea>
           </label>
         </fieldset>
 
         <input type="hidden" name="timestamp" id="timestamp">
 
-        <input type="submit" class="submit-btn" value="Submit Application">
+        <input type="submit" class="submit-btn" value="Submit">
       </form>
 
-      <section class="levels">
+      <section>
         <h2>Membership Levels</h2>
 
-        <article class="level-card np">
-          <h3>NP Membership</h3>
-          <p>For non profit organizations. No fee.</p>
-          <button type="button" class="level-link" data-modal="np-modal">Learn More</button>
-        </article>
+        <div class="levels">
+          <div class="level-card np">
+            <h3>NP Membership</h3>
+            <p>For non profit groups. Free.</p>
+            <button type="button" id="np-btn">Learn More</button>
+          </div>
 
-        <article class="level-card bronze">
-          <h3>Bronze Membership</h3>
-          <p>₦50,000 per year</p>
-          <button type="button" class="level-link" data-modal="bronze-modal">Learn More</button>
-        </article>
+          <div class="level-card bronze">
+            <h3>Bronze Membership</h3>
+            <p>₦50,000 a year</p>
+            <button type="button" id="bronze-btn">Learn More</button>
+          </div>
 
-        <article class="level-card silver">
-          <h3>Silver Membership</h3>
-          <p>₦150,000 per year</p>
-          <button type="button" class="level-link" data-modal="silver-modal">Learn More</button>
-        </article>
+          <div class="level-card silver">
+            <h3>Silver Membership</h3>
+            <p>₦150,000 a year</p>
+            <button type="button" id="silver-btn">Learn More</button>
+          </div>
 
-        <article class="level-card gold">
-          <h3>Gold Membership</h3>
-          <p>₦300,000 per year</p>
-          <button type="button" class="level-link" data-modal="gold-modal">Learn More</button>
-        </article>
+          <div class="level-card gold">
+            <h3>Gold Membership</h3>
+            <p>₦300,000 a year</p>
+            <button type="button" id="gold-btn">Learn More</button>
+          </div>
+        </div>
       </section>
     </div>
 
-    <dialog id="np-modal" class="level-modal np">
+    <dialog id="np-modal">
       <h2>NP Membership</h2>
-      <p class="fee">Free for non profit organizations</p>
+      <p>Free for non profit groups.</p>
       <ul>
-        <li>Listing in the member directory</li>
+        <li>Listed in the member directory</li>
         <li>Monthly newsletter</li>
         <li>Invites to networking events</li>
       </ul>
-      <button type="button" class="close-btn">Close</button>
+      <button type="button" id="np-close">Close</button>
     </dialog>
 
-    <dialog id="bronze-modal" class="level-modal bronze">
+    <dialog id="bronze-modal">
       <h2>Bronze Membership</h2>
-      <p class="fee">₦50,000 per year</p>
+      <p>₦50,000 a year</p>
       <ul>
-        <li>Everything in NP Membership</li>
-        <li>Two seats at our training classes</li>
+        <li>Listed in the member directory</li>
+        <li>Monthly newsletter</li>
+        <li>Two training classes a year</li>
         <li>10% off event tickets</li>
       </ul>
-      <button type="button" class="close-btn">Close</button>
+      <button type="button" id="bronze-close">Close</button>
     </dialog>
 
-    <dialog id="silver-modal" class="level-modal silver">
+    <dialog id="silver-modal">
       <h2>Silver Membership</h2>
-      <p class="fee">₦150,000 per year</p>
+      <p>₦150,000 a year</p>
       <ul>
-        <li>Everything in Bronze Membership</li>
-        <li>Can be shown in the home page spotlights</li>
+        <li>Listed in the member directory with your logo</li>
+        <li>Can be picked for the home page spotlights</li>
         <li>Free training classes</li>
         <li>25% off event tickets</li>
       </ul>
-      <button type="button" class="close-btn">Close</button>
+      <button type="button" id="silver-close">Close</button>
     </dialog>
 
-    <dialog id="gold-modal" class="level-modal gold">
+    <dialog id="gold-modal">
       <h2>Gold Membership</h2>
-      <p class="fee">₦300,000 per year</p>
+      <p>₦300,000 a year</p>
       <ul>
-        <li>Everything in Silver Membership</li>
-        <li>First choice for home page spotlights</li>
+        <li>Listed in the member directory with your logo</li>
+        <li>First pick for the home page spotlights</li>
         <li>A booth at the yearly business expo</li>
+        <li>Free training classes</li>
         <li>50% off event tickets</li>
       </ul>
-      <button type="button" class="close-btn">Close</button>
+      <button type="button" id="gold-close">Close</button>
     </dialog>
   </main>
 

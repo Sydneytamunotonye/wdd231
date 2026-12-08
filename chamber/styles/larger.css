@@ -39,10 +39,6 @@
     grid-template-columns: 1fr 1fr;
   }
 
-  .levels h2 {
-    grid-column: 1 / -1;
-  }
-
   .join-form .submit-btn {
     width: auto;
   }
@@ -90,8 +86,7 @@
 
   .join-layout {
     grid-template-columns: 2fr 1fr;
-    gap: 2rem;
-    align-items: start;
+    gap: 30px;
   }
 
   .levels {

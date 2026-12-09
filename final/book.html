@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Ride | Tonyeway Transport</title>
+  <meta name="description" content="Book a Tonyeway bus seat or taxi in Port Harcourt. Choose your trip and travel date and we will call you to confirm.">
+  <meta name="author" content="Sydney Tamunotonye">
+
+  <meta property="og:title" content="Book a Ride | Tonyeway Transport">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Book a bus seat or a taxi with Tonyeway Transport in Port Harcourt using our short online form.">
+  <meta property="og:image" content="https://sydneytamunotonye.github.io/wdd231/final/images/og-image.jpg">
+  <meta property="og:url" content="https://sydneytamunotonye.github.io/wdd231/final/book.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="stylesheet" href="styles/small.css">
+  <link rel="stylesheet" href="styles/larger.css">
+  <script src="scripts/book.mjs" type="module"></script>
+</head>
+
+<body>
+  <header>
+    <a href="index.html" class="logo"><img src="images/logo.png" alt="Tonyeway home" width="282" height="44"></a>
+    <button id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav"></button>
+    <nav id="main-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="trips.html">Trips and Fares</a></li>
+        <li><a href="book.html" class="active" aria-current="page">Book a Ride</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Book a Ride</h1>
+    <p>Fill in the form below. We will call you to confirm your booking before your travel date.</p>
+
+    <div class="book-layout">
+      <form action="confirm.html" method="get">
+        <fieldset>
+          <legend>Your details</legend>
+
+          <label for="first">First name</label>
+          <input type="text" id="first" name="first" autocomplete="given-name" required>
+
+          <label for="last">Last name</label>
+          <input type="text" id="last" name="last" autocomplete="family-name" required>
+
+          <label for="phone">Phone number</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" pattern="[0-9+ ]{11,15}" title="Use 11 to 15 numbers, for example 0803 123 4567" required>
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="name@example.com" required>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your trip</legend>
+
+          <label for="trip">Trip</label>
+          <select id="trip" name="trip" required>
+            <option value="">Choose a trip</option>
+          </select>
+
+          <label for="date">Travel date</label>
+          <input type="date" id="date" name="date" required>
+
+          <label for="seats">Number of passengers</label>
+          <input type="number" id="seats" name="seats" min="1" max="14" value="1" required>
+
+          <label for="pickup">Pickup address (taxis only)</label>
+          <input type="text" id="pickup" name="pickup" autocomplete="street-address">
+        </fieldset>
+
+        <fieldset class="radio">
+          <legend>How will you pay?</legend>
+          <label><input type="radio" name="payment" value="Cash" required> Cash</label>
+          <label><input type="radio" name="payment" value="Bank transfer"> Bank transfer</label>
+          <label><input type="radio" name="payment" value="Card"> Card</label>
+        </fieldset>
+
+        <label for="notes">Anything else we should know?</label>
+        <textarea id="notes" name="notes" rows="4"></textarea>
+
+        <input type="hidden" id="timestamp" name="timestamp">
+
+        <button type="submit">Send booking</button>
+      </form>
+
+      <aside class="tips">
+        <h2>Good to know</h2>
+        <ul>
+          <li>Come to the park 30 minutes before your bus leaves.</li>
+          <li>Each seat comes with one big bag and one hand bag.</li>
+          <li>Children under 2 ride free on a parent's lap.</li>
+          <li>Taxis can carry up to 4 passengers.</li>
+          <li>You can change your travel date for free one day before.</li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h2>Tonyeway Transport</h2>
+        <p>Main park: Rumuokoro, Port Harcourt, Rivers State</p>
+        <p>Open every day, 6:00 am to 10:00 pm</p>
+      </div>
+      <div>
+        <p>&copy; <span id="year"></span> Tonyeway Transport</p>
+        <p>Sydney Tamunotonye | WDD231 Final Project</p>
+        <p><a href="attributions.html">Attributions</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

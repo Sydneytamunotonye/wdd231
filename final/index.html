@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tonyeway Transport | Bus and Taxi Rides in Port Harcourt</title>
+  <meta name="description" content="Tonyeway runs commercial buses from Port Harcourt to 14 cities in Nigeria and taxis around the city, to the airport and to Onne port.">
+  <meta name="author" content="Sydney Tamunotonye">
+
+  <meta property="og:title" content="Tonyeway Transport">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Commercial buses from Port Harcourt to 14 cities and taxis around the city. See fares and book a ride online.">
+  <meta property="og:image" content="https://sydneytamunotonye.github.io/wdd231/final/images/og-image.jpg">
+  <meta property="og:url" content="https://sydneytamunotonye.github.io/wdd231/final/index.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="stylesheet" href="styles/small.css">
+  <link rel="stylesheet" href="styles/larger.css">
+  <script src="scripts/home.mjs" type="module"></script>
+</head>
+
+<body>
+  <header>
+    <a href="index.html" class="logo"><img src="images/logo.png" alt="Tonyeway home" width="282" height="44"></a>
+    <button id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav"></button>
+    <nav id="main-nav">
+      <ul>
+        <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+        <li><a href="trips.html">Trips and Fares</a></li>
+        <li><a href="book.html">Book a Ride</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <picture>
+        <source media="(max-width: 640px)" srcset="images/hero-small.webp">
+        <img src="images/hero-large.webp" alt="Cars and buses on a busy highway in Nigeria" width="1000" height="521">
+      </picture>
+      <div class="hero-text">
+        <h1>Bus and taxi rides from Port Harcourt</h1>
+        <p>Book a bus seat to 14 cities or a taxi anywhere in town.</p>
+        <a href="book.html" class="button">Book a ride</a>
+      </div>
+    </section>
+
+    <p id="welcome" class="welcome"></p>
+
+    <section>
+      <h2>What we do</h2>
+      <div class="service-grid">
+        <article class="service">
+          <img src="images/bus-park.webp" alt="Passengers boarding a green bus at a bus park" width="600" height="400" loading="lazy">
+          <h3>Commercial buses</h3>
+          <p>Our buses leave Port Harcourt every morning for cities in the south and as far as Lagos and Abuja. You can book your seat before the day and pay at the park.</p>
+        </article>
+        <article class="service">
+          <img src="images/taxi.webp" alt="A green and yellow taxi driving on a city road" width="600" height="400" loading="lazy">
+          <h3>Taxis</h3>
+          <p>Our taxis take you around Port Harcourt, to the airport or to Onne port. You can also hire a car and driver for a full day.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Popular trips</h2>
+      <div id="popular" class="trip-grid"></div>
+      <p><a href="trips.html">See all trips and fares</a></p>
+    </section>
+
+    <section class="steps">
+      <h2>How to book</h2>
+      <ol>
+        <li>Find your trip on the Trips and Fares page.</li>
+        <li>Fill in the booking form with your details and travel date.</li>
+        <li>We call you to confirm your seat or taxi.</li>
+        <li>Pay at the park or to your taxi driver.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h2>Tonyeway Transport</h2>
+        <p>Main park: Rumuokoro, Port Harcourt, Rivers State</p>
+        <p>Open every day, 6:00 am to 10:00 pm</p>
+      </div>
+      <div>
+        <p>&copy; <span id="year"></span> Tonyeway Transport</p>
+        <p>Sydney Tamunotonye | WDD231 Final Project</p>
+        <p><a href="attributions.html">Attributions</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

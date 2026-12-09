@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trips and Fares | Tonyeway Transport</title>
+  <meta name="description" content="See every Tonyeway bus route and taxi service from Port Harcourt with fares, departure times, travel time and vehicle type.">
+  <meta name="author" content="Sydney Tamunotonye">
+
+  <meta property="og:title" content="Trips and Fares | Tonyeway Transport">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Bus fares from Port Harcourt to Lagos, Abuja, Owerri, Aba, Uyo and more, plus taxi prices in the city.">
+  <meta property="og:image" content="https://sydneytamunotonye.github.io/wdd231/final/images/og-image.jpg">
+  <meta property="og:url" content="https://sydneytamunotonye.github.io/wdd231/final/trips.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="stylesheet" href="styles/small.css">
+  <link rel="stylesheet" href="styles/larger.css">
+  <script src="scripts/trips.mjs" type="module"></script>
+</head>
+
+<body>
+  <header>
+    <a href="index.html" class="logo"><img src="images/logo.png" alt="Tonyeway home" width="282" height="44"></a>
+    <button id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav"></button>
+    <nav id="main-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="trips.html" class="active" aria-current="page">Trips and Fares</a></li>
+        <li><a href="book.html">Book a Ride</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Trips and Fares</h1>
+    <p>All buses leave from our parks in Port Harcourt. Bus fares are for one seat. Taxi fares are for the whole car.</p>
+
+    <div class="filter">
+      <button type="button" data-type="All">All trips</button>
+      <button type="button" data-type="Bus">Buses</button>
+      <button type="button" data-type="Taxi">Taxis</button>
+    </div>
+
+    <p id="trip-count" aria-live="polite"></p>
+    <div id="trip-list" class="trip-grid"></div>
+
+    <dialog id="trip-dialog" aria-labelledby="dialog-title">
+      <button id="close-dialog" type="button" aria-label="Close">&#10005;</button>
+      <div id="dialog-content"></div>
+    </dialog>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h2>Tonyeway Transport</h2>
+        <p>Main park: Rumuokoro, Port Harcourt, Rivers State</p>
+        <p>Open every day, 6:00 am to 10:00 pm</p>
+      </div>
+      <div>
+        <p>&copy; <span id="year"></span> Tonyeway Transport</p>
+        <p>Sydney Tamunotonye | WDD231 Final Project</p>
+        <p><a href="attributions.html">Attributions</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

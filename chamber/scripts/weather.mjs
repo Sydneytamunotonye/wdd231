@@ -1,4 +1,4 @@
-const apiKey = "YOUR_OPENWEATHERMAP_API_KEY";
+const apiKey = "20956d0f639ca515f7c6e90a269eb245";
 const lat = 4.8156;
 const lon = 7.0498;
 
@@ -7,7 +7,7 @@ const forecastURL = `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}
 
 function getTime(seconds) {
   const date = new Date(seconds * 1000);
-  return date.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  return date.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "Africa/Lagos" });
 }
 
 function getDay(text) {
@@ -52,12 +52,6 @@ function displayForecast(box, data) {
 }
 
 export async function showWeather(weatherBox, forecastBox) {
-  if (apiKey === "YOUR_OPENWEATHERMAP_API_KEY") {
-    weatherBox.innerHTML = `<p class="status">Weather is not available yet.</p>`;
-    forecastBox.innerHTML = `<p class="status">Forecast is not available yet.</p>`;
-    return;
-  }
-
   try {
     const response = await fetch(weatherURL);
     const data = await response.json();

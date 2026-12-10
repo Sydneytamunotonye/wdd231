@@ -3,7 +3,9 @@ import { getTrips, tripCard, money, fareUnit } from "./data.mjs";
 
 const list = document.querySelector("#trip-list");
 const count = document.querySelector("#trip-count");
-const filterButtons = document.querySelectorAll(".filter button");
+const allButton = document.querySelector("#all");
+const busButton = document.querySelector("#bus");
+const taxiButton = document.querySelector("#taxi");
 const dialog = document.querySelector("#trip-dialog");
 const dialogContent = document.querySelector("#dialog-content");
 const closeButton = document.querySelector("#close-dialog");
@@ -12,7 +14,7 @@ let allTrips = [];
 
 function showDetails(trip) {
   dialogContent.innerHTML = `
-    <h2 id="dialog-title">${trip.name}</h2>
+    <h2>${trip.name}</h2>
     <p>${trip.about}</p>
     <p><strong>Vehicle:</strong> ${trip.vehicle}</p>
     <p><strong>Pickup:</strong> ${trip.pickup}</p>
@@ -40,7 +42,6 @@ function showTrips(type) {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = "More details";
-    button.setAttribute("aria-label", `More details about ${trip.name}`);
     button.addEventListener("click", () => showDetails(trip));
     card.appendChild(button);
 
@@ -49,30 +50,25 @@ function showTrips(type) {
 
   count.textContent = `Showing ${trips.length} of ${allTrips.length} trips`;
 
-  filterButtons.forEach((button) => {
-    if (button.dataset.type === type) {
-      button.classList.add("active");
-      button.setAttribute("aria-pressed", "true");
-    } else {
-      button.classList.remove("active");
-      button.setAttribute("aria-pressed", "false");
-    }
-  });
+  allButton.classList.remove("active");
+  busButton.classList.remove("active");
+  taxiButton.classList.remove("active");
+  if (type === "Bus") {
+    busButton.classList.add("active");
+  } else if (type === "Taxi") {
+    taxiButton.classList.add("active");
+  } else {
+    allButton.classList.add("active");
+  }
 
   localStorage.setItem("tonyewayFilter", type);
 }
 
-filterButtons.forEach((button) => {
-  button.addEventListener("click", () => showTrips(button.dataset.type));
-});
+allButton.addEventListener("click", () => showTrips("All"));
+busButton.addEventListener("click", () => showTrips("Bus"));
+taxiButton.addEventListener("click", () => showTrips("Taxi"));
 
 closeButton.addEventListener("click", () => dialog.close());
-
-dialog.addEventListener("click", (event) => {
-  if (event.target === dialog) {
-    dialog.close();
-  }
-});
 
 async function start() {
   allTrips = await getTrips();
